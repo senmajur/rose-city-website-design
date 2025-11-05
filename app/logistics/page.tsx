@@ -11,8 +11,15 @@ export default function LogisticsPage() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground py-16 md:py-24">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="bg-primary text-primary-foreground py-16 md:py-24 relative overflow-hidden">
+        {/* Video Background */}
+        <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover">
+          <source src="/videos/logistics.mp4" type="video/mp4" />
+        </video>
+
+        <div className="absolute inset-0 bg-primary/80 dark:bg-primary/65" />
+
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <h1 className="text-2xl md:text-5xl font-bold mb-6 text-balance">Logistics & Warehousing Excellence</h1>
             <p className="text-base md:text-lg text-primary-foreground/90 leading-relaxed">

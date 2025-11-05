@@ -17,7 +17,14 @@ export default function CapabilitiesPage() {
 
       {/* Hero Section */}
       <section className="bg-primary text-primary-foreground py-16 md:py-24 relative overflow-hidden">
-        <ParallaxScroll speed={-0.3} className="absolute top-10 left-0 w-80 h-80 opacity-10">
+        {/* Video Background */}
+        <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover">
+          <source src="/videos/capabilities.mp4" type="video/mp4" />
+        </video>
+
+        <div className="absolute inset-0 bg-primary/80 dark:bg-primary/65" />
+
+        <ParallaxScroll speed={-0.3} className="absolute top-10 left-0 w-80 h-80 opacity-10 z-20">
           <div className="w-full h-full bg-accent/30 rounded-full blur-3xl" />
         </ParallaxScroll>
 
