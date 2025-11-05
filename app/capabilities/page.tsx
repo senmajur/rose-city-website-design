@@ -24,13 +24,15 @@ export default function CapabilitiesPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <div className="max-w-3xl">
             <ScrollReveal direction="up">
-              <h1 className="text-4xl md:text-5xl font-bold mb-6 text-balance">
+              <h1 className="text-2xl md:text-5xl font-bold mb-6 text-balance">
                 Comprehensive Import & Distribution Capabilities
               </h1>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={100}>
-              <p className="text-lg text-primary-foreground/90 leading-relaxed">
-                Rose City Distribution Group delivers complete trade solutions for brands and retailers navigating the Canadian market. Our CBSA-registered status and temperature controlled facilities ensure your products move smoothly from origin to destination with full compliance and care.
+              <p className="text-base md:text-lg text-primary-foreground/90 leading-relaxed">
+                Rose City Distribution Group delivers complete trade solutions for brands and retailers navigating the
+                Canadian market. Our CBSA-registered status and temperature controlled facilities ensure your products
+                move smoothly from origin to destination with full compliance and care.
               </p>
             </ScrollReveal>
           </div>
@@ -51,7 +53,7 @@ export default function CapabilitiesPage() {
                   </ParallaxMouse>
                   <div>
                     <div className="text-sm font-semibold text-accent mb-2">01</div>
-                    <h2 className="text-2xl font-bold mb-4">Importing & Exporting</h2>
+                    <h2 className="text-xl md:text-2xl font-bold mb-4">Importing & Exporting</h2>
                   </div>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
@@ -89,7 +91,7 @@ export default function CapabilitiesPage() {
                   </ParallaxMouse>
                   <div>
                     <div className="text-sm font-semibold text-accent mb-2">02</div>
-                    <h2 className="text-2xl font-bold mb-4">Wholesale & Retail Distribution</h2>
+                    <h2 className="text-xl md:text-2xl font-bold mb-4">Wholesale & Retail Distribution</h2>
                   </div>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
@@ -123,7 +125,7 @@ export default function CapabilitiesPage() {
                   </ParallaxMouse>
                   <div>
                     <div className="text-sm font-semibold text-accent mb-2">03</div>
-                    <h2 className="text-2xl font-bold mb-4">Quality & Compliance</h2>
+                    <h2 className="text-xl md:text-2xl font-bold mb-4">Quality & Compliance</h2>
                   </div>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
@@ -159,7 +161,7 @@ export default function CapabilitiesPage() {
                   </ParallaxMouse>
                   <div>
                     <div className="text-sm font-semibold text-accent mb-2">04</div>
-                    <h2 className="text-2xl font-bold mb-4">Service Excellence</h2>
+                    <h2 className="text-xl md:text-2xl font-bold mb-4">Service Excellence</h2>
                   </div>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
@@ -199,8 +201,8 @@ export default function CapabilitiesPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal direction="up">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Service-Level Standards</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Service-Level Standards</h2>
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                 We maintain rigorous standards to ensure your products are handled with care and delivered on time.
               </p>
             </div>
@@ -256,10 +258,10 @@ export default function CapabilitiesPage() {
       <section className="py-16 md:py-24 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <ScrollReveal direction="up">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Request Our Line Sheet</h2>
+            <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Request Our Line Sheet</h2>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={100}>
-            <p className="text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base md:text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto leading-relaxed">
               Discover the full range of products and services we offer. Contact us today to receive our comprehensive
               line sheet.
             </p>

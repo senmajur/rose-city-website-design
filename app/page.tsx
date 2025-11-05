@@ -27,15 +27,13 @@ export default function HomePage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl relative z-10">
             <ScrollReveal direction="up">
-              <h1 className="text-3xl md:text-6xl font-bold mb-6 text-balance leading-tight">
+              <h1 className="text-2xl md:text-6xl font-bold mb-6 text-balance leading-tight">
                 Trusted Canadian Importer, Distributor, and Fulfillment Partner
               </h1>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={100}>
-              <p className="text-base md:text-xl text-primary-foreground/90 mb-8 leading-relaxed max-w-2xl">
-                CBSA-registered importer offering compliant cross-border sourcing, flexible warehousing, and
-                coast-to-coast fulfillment. We help international brands win in Canada with reliable importing,
-                responsive distribution, and professional logistics support.
+              <p className="text-sm md:text-xl text-primary-foreground/90 mb-8 leading-relaxed max-w-2xl">
+                CBSA-registered importer offering compliant cross-border sourcing, flexible warehousing, and coast-to-coast fulfillment. We help international brands win in Canada with reliable importing, responsive distribution, and professional logistics support.
               </p>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={200}>
@@ -71,8 +69,7 @@ export default function HomePage() {
                     <Package className="h-10 w-10 text-accent mb-4" />
                     <h3 className="font-semibold text-lg mb-2">End-to-End Trade Solutions</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
-                      Comprehensive importing, exporting, wholesale, and retail services tailored to your business
-                      needs.
+                      Comprehensive importing, exporting, wholesale, and retail services tailored to your business needs.
                     </p>
                   </CardContent>
                 </Card>
@@ -134,10 +131,10 @@ export default function HomePage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal direction="up">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">
+              <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">
                 Why Choose Rose City Distribution Group
               </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                 We manage every step of the supply chain with precision and care, ensuring your products reach Canadian
                 customers efficiently and compliantly.
               </p>
@@ -205,8 +202,8 @@ export default function HomePage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal direction="up">
             <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Industries & Reach</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Industries & Reach</h2>
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                 Serving independent retailers and distributors across Canada with expertise in cosmetics, safety
                 equipment, school and office supplies, and consumer goods.
               </p>
@@ -269,10 +266,10 @@ export default function HomePage() {
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
           <ScrollReveal direction="up">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Share Your Line Card Today</h2>
+            <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Share Your Line Card Today</h2>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={100}>
-            <p className="text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-base md:text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto leading-relaxed">
               Whether you're a brand seeking compliant Canadian distribution or a retailer looking for reliable
               suppliers, we're ready to discuss how we can support your goals.
             </p>

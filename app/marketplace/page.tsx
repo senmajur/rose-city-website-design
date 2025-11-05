@@ -14,8 +14,8 @@ export default function MarketplacePage() {
       <section className="bg-primary text-primary-foreground py-16 md:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-balance">Marketplace Enablement for Brands</h1>
-            <p className="text-lg text-primary-foreground/90 leading-relaxed">
+            <h1 className="text-2xl md:text-5xl font-bold mb-6 text-balance">Marketplace Enablement for Brands</h1>
+            <p className="text-base md:text-lg text-primary-foreground/90 leading-relaxed">
               We help brands grow their online presence across major marketplaces with comprehensive advertising,
               content optimization, and strategic support tailored to your niche.
             </p>
@@ -27,8 +27,8 @@ export default function MarketplacePage() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Grow Your Brand Online</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+            <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Grow Your Brand Online</h2>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
               Rose City Distribution Group provides end-to-end marketplace enablement services to help brands succeed in
               the competitive online retail landscape.
             </p>
@@ -105,7 +105,7 @@ export default function MarketplacePage() {
       <section className="py-16 md:py-24 bg-muted">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-3xl md:text-4xl font-bold mb-8 text-center">How We Help Brands Succeed</h2>
+            <h2 className="text-2xl md:text-4xl font-bold mb-8 text-center">How We Help Brands Succeed</h2>
 
             <div className="space-y-8">
               <div className="flex gap-6">
@@ -113,7 +113,7 @@ export default function MarketplacePage() {
                   1
                 </div>
                 <div>
-                  <h3 className="font-semibold text-xl mb-2">Strategic Assessment</h3>
+                  <h3 className="font-semibold text-lg md:text-xl mb-2">Strategic Assessment</h3>
                   <p className="text-muted-foreground leading-relaxed">
                     We begin by understanding your brand, products, and goals. Our team analyzes your current
                     marketplace presence and identifies opportunities for growth.
@@ -126,7 +126,7 @@ export default function MarketplacePage() {
                   2
                 </div>
                 <div>
-                  <h3 className="font-semibold text-xl mb-2">Listing Optimization</h3>
+                  <h3 className="font-semibold text-lg md:text-xl mb-2">Listing Optimization</h3>
                   <p className="text-muted-foreground leading-relaxed">
                     Our content specialists create compelling product listings with professional photography, persuasive
                     copy, and strategic keyword placement to maximize visibility and conversion.
@@ -139,7 +139,7 @@ export default function MarketplacePage() {
                   3
                 </div>
                 <div>
-                  <h3 className="font-semibold text-xl mb-2">Campaign Execution</h3>
+                  <h3 className="font-semibold text-lg md:text-xl mb-2">Campaign Execution</h3>
                   <p className="text-muted-foreground leading-relaxed">
                     We launch and manage targeted advertising campaigns, continuously optimizing for performance. Our
                     team monitors metrics daily and adjusts strategies to maximize ROI.
@@ -152,7 +152,7 @@ export default function MarketplacePage() {
                   4
                 </div>
                 <div>
-                  <h3 className="font-semibold text-xl mb-2">Ongoing Support & Growth</h3>
+                  <h3 className="font-semibold text-lg md:text-xl mb-2">Ongoing Support & Growth</h3>
                   <p className="text-muted-foreground leading-relaxed">
                     Regular reporting, strategic reviews, and proactive recommendations ensure your brand continues to
                     grow. We stay ahead of marketplace trends and algorithm changes to maintain your competitive edge.
@@ -168,8 +168,8 @@ export default function MarketplacePage() {
       <section className="py-16 md:py-24 bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Why Partner With Us</h2>
-            <p className="text-lg text-muted-foreground leading-relaxed">
+            <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Why Partner With Us</h2>
+            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
               Our marketplace enablement services are designed to help brands of all sizes succeed in the competitive
               online retail environment.
             </p>
@@ -238,8 +238,8 @@ export default function MarketplacePage() {
       {/* CTA Section */}
       <section className="py-16 md:py-24 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4 text-balance">Schedule a Brand Strategy Call</h2>
-          <p className="text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto leading-relaxed">
+          <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Schedule a Brand Strategy Call</h2>
+          <p className="text-base md:text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto leading-relaxed">
             Let's discuss how we can help your brand grow its marketplace presence and increase sales.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">

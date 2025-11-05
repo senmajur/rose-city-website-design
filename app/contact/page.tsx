@@ -39,8 +39,8 @@ export default function ContactPage() {
       <section className="bg-primary text-primary-foreground py-16 md:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-balance">Contact Rose City Distribution Group</h1>
-            <p className="text-lg text-primary-foreground/90 leading-relaxed">
+            <h1 className="text-2xl md:text-5xl font-bold mb-6 text-balance">Contact Rose City Distribution Group</h1>
+            <p className="text-base md:text-lg text-primary-foreground/90 leading-relaxed">
               We typically reply within one business day. Share your line card, request our product list, or tell us how
               we can support your distribution needs.
             </p>
@@ -97,8 +97,8 @@ export default function ContactPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
-              <h2 className="text-3xl md:text-4xl font-bold mb-4">Partnership Inquiry Form</h2>
-              <p className="text-lg text-muted-foreground leading-relaxed">
+              <h2 className="text-2xl md:text-4xl font-bold mb-4">Partnership Inquiry Form</h2>
+              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
                 Fill out the form below and we'll get back to you as soon as possible.
               </p>
             </div>
