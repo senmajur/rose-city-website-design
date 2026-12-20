@@ -16,38 +16,40 @@ export default function CapabilitiesPage() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground py-16 md:py-24 relative overflow-hidden">
+      <section className="page-hero">
         {/* Video Background */}
-        <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover">
+        <video autoPlay loop muted playsInline className="hero-video" aria-hidden="true">
           <source src="/videos/capabilities.mp4" type="video/mp4" />
         </video>
 
-        <div className="absolute inset-0 bg-primary/80 dark:bg-primary/65" />
+        <div className="absolute inset-0 bg-primary/20" aria-hidden="true" />
 
         <ParallaxScroll speed={-0.3} className="absolute top-10 left-0 w-80 h-80 opacity-10 z-20">
           <div className="w-full h-full bg-accent/30 rounded-full blur-3xl" />
         </ParallaxScroll>
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="hero-content">
+            <div className="hero-copy max-w-3xl">
             <ScrollReveal direction="up">
-              <h1 className="text-2xl md:text-5xl font-bold mb-6 text-balance">
+              <h1 className="mb-6 text-balance">
                 Comprehensive Import & Distribution Capabilities
               </h1>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={100}>
-              <p className="text-base md:text-lg text-primary-foreground/90 leading-relaxed">
+              <p className="text-base leading-relaxed text-primary-foreground/80 md:text-lg">
                 Rose City Distribution Group delivers complete trade solutions for brands and retailers navigating the
                 Canadian market. Our CBSA-registered status and temperature controlled facilities ensure your products
                 move smoothly from origin to destination with full compliance and care.
               </p>
             </ScrollReveal>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Main Capabilities */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="section-shell bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <ScrollReveal direction="left" delay={0}>
@@ -200,7 +202,7 @@ export default function CapabilitiesPage() {
       </section>
 
       {/* Service Standards */}
-      <section className="py-16 md:py-24 bg-muted relative overflow-hidden">
+      <section className="section-shell bg-muted relative overflow-hidden">
         <ParallaxScroll speed={0.2} className="absolute bottom-0 right-0 w-96 h-96 opacity-5">
           <div className="w-full h-full bg-primary rounded-full blur-3xl" />
         </ParallaxScroll>
@@ -218,7 +220,7 @@ export default function CapabilitiesPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
             <ScrollReveal direction="up" delay={0}>
               <ParallaxMouse strength={8}>
-                <Card className="border-border hover:shadow-lg transition-shadow h-full">
+                  <Card className="editorial-card h-full">
                   <CardContent className="p-6">
                     <h3 className="font-semibold text-lg mb-3">Order Processing</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
@@ -232,7 +234,7 @@ export default function CapabilitiesPage() {
 
             <ScrollReveal direction="up" delay={100}>
               <ParallaxMouse strength={8}>
-                <Card className="border-border hover:shadow-lg transition-shadow h-full">
+                  <Card className="editorial-card h-full">
                   <CardContent className="p-6">
                     <h3 className="font-semibold text-lg mb-3">Exception Management</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
@@ -246,7 +248,7 @@ export default function CapabilitiesPage() {
 
             <ScrollReveal direction="up" delay={200}>
               <ParallaxMouse strength={8}>
-                <Card className="border-border hover:shadow-lg transition-shadow h-full">
+                  <Card className="editorial-card h-full">
                   <CardContent className="p-6">
                     <h3 className="font-semibold text-lg mb-3">Returns & RMA</h3>
                     <p className="text-sm text-muted-foreground leading-relaxed">
@@ -262,7 +264,7 @@ export default function CapabilitiesPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-primary text-primary-foreground">
+      <section className="section-shell dark-panel">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <ScrollReveal direction="up">
             <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Request Our Line Sheet</h2>
@@ -275,7 +277,7 @@ export default function CapabilitiesPage() {
           </ScrollReveal>
           <ScrollReveal direction="up" delay={200}>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" asChild>
+            <Button size="lg" className="rounded-full bg-accent px-7 text-accent-foreground hover:bg-accent/90" asChild>
                 <Link href="/contact">Request Pricing</Link>
               </Button>
               <Button

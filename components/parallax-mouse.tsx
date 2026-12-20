@@ -15,6 +15,8 @@ export function ParallaxMouse({ children, strength = 20, className = "" }: Paral
     const element = elementRef.current
     if (!element) return
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(pointer: coarse)").matches) return
+
     const handleMouseMove = (e: MouseEvent) => {
       const rect = element.getBoundingClientRect()
       const x = e.clientX - rect.left - rect.width / 2

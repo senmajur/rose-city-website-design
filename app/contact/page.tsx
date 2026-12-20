@@ -36,23 +36,25 @@ export default function ContactPage() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground py-16 md:py-24">
+      <section className="page-hero">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center">
-            <h1 className="text-2xl md:text-5xl font-bold mb-6 text-balance">Contact Rose City Distribution Group</h1>
-            <p className="text-base md:text-lg text-primary-foreground/90 leading-relaxed">
+          <div className="hero-content justify-center text-center">
+            <div className="hero-copy max-w-3xl">
+            <h1 className="mb-6 text-balance">Contact Rose City Distribution Group</h1>
+            <p className="text-base leading-relaxed text-primary-foreground/80 md:text-lg">
               We typically reply within one business day. Share your line card, request our product list, or tell us how
               we can support your distribution needs.
             </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Contact Info Cards */}
-      <section className="py-16 bg-background">
+      <section className="section-shell bg-background py-16 md:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            <Card className="border-border">
+            <Card className="editorial-card">
               <CardContent className="p-6 text-center">
                 <MapPin className="h-10 w-10 text-accent mx-auto mb-4" />
                 <h3 className="font-semibold text-lg mb-2">Address</h3>
@@ -65,7 +67,7 @@ export default function ContactPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border">
+            <Card className="editorial-card">
               <CardContent className="p-6 text-center">
                 <Mail className="h-10 w-10 text-accent mx-auto mb-4" />
                 <h3 className="font-semibold text-lg mb-2">Email</h3>
@@ -77,7 +79,7 @@ export default function ContactPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border">
+            <Card className="editorial-card">
               <CardContent className="p-6 text-center">
                 <Clock className="h-10 w-10 text-accent mx-auto mb-4" />
                 <h3 className="font-semibold text-lg mb-2">Response Time</h3>
@@ -93,7 +95,7 @@ export default function ContactPage() {
       </section>
 
       {/* Contact Form */}
-      <section className="py-16 bg-muted">
+      <section className="section-shell bg-muted py-16 md:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <div className="text-center mb-12">
@@ -103,8 +105,8 @@ export default function ContactPage() {
               </p>
             </div>
 
-            <Card className="border-border">
-              <CardContent className="p-8">
+            <Card className="form-shell">
+              <CardContent className="p-6 md:p-10">
                 <form onSubmit={handleSubmit} className="space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div className="space-y-2">

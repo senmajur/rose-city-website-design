@@ -11,30 +11,32 @@ export default function LogisticsPage() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground py-16 md:py-24 relative overflow-hidden">
+      <section className="page-hero">
         {/* Video Background */}
-        <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover">
+        <video autoPlay loop muted playsInline className="hero-video" aria-hidden="true">
           <source src="/videos/logistics.mp4" type="video/mp4" />
         </video>
 
-        <div className="absolute inset-0 bg-primary/80 dark:bg-primary/65" />
+        <div className="absolute inset-0 bg-primary/20" aria-hidden="true" />
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <h1 className="text-2xl md:text-5xl font-bold mb-6 text-balance">Logistics & Warehousing Excellence</h1>
-            <p className="text-base md:text-lg text-primary-foreground/90 leading-relaxed">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="hero-content">
+            <div className="hero-copy max-w-3xl">
+              <h1 className="mb-6 text-balance">Logistics & Warehousing Excellence</h1>
+              <p className="text-base leading-relaxed text-primary-foreground/80 md:text-lg">
               Our 10,000 square foot of temperature-controlled facility in Hamilton, Ontario features professional
               intake procedures, barcoded location systems, organized inventory management, and regular cycle counts.
             </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Main Features */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="section-shell bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <Card className="border-border">
+            <Card className="editorial-card">
               <CardContent className="p-8">
                 <Warehouse className="h-12 w-12 text-accent mb-4" />
                 <h2 className="text-lg md:text-xl font-bold mb-4">Professional Facilities</h2>
@@ -50,7 +52,7 @@ export default function LogisticsPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border">
+            <Card className="editorial-card">
               <CardContent className="p-8">
                 <Truck className="h-12 w-12 text-accent mb-4" />
                 <h2 className="text-lg md:text-xl font-bold mb-4">Nationwide Fulfillment</h2>
@@ -65,7 +67,7 @@ export default function LogisticsPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border">
+            <Card className="editorial-card">
               <CardContent className="p-8">
                 <BarChart className="h-12 w-12 text-accent mb-4" />
                 <h2 className="text-lg md:text-xl font-bold mb-4">Complete Visibility</h2>
@@ -83,7 +85,7 @@ export default function LogisticsPage() {
       </section>
 
       {/* Temperature-Controlled Advantage */}
-      <section className="py-16 md:py-24 bg-muted">
+      <section className="section-shell bg-muted">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <div className="flex items-start gap-6 mb-8">
@@ -108,7 +110,7 @@ export default function LogisticsPage() {
       </section>
 
       {/* Warehouse Features */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="section-shell bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Warehouse Capabilities</h2>
@@ -118,7 +120,7 @@ export default function LogisticsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            <Card className="border-border">
+            <Card className="editorial-card">
               <CardContent className="p-6">
                 <Package className="h-8 w-8 text-accent mb-3" />
                 <h3 className="font-semibold text-lg mb-2">Professional Intake</h3>
@@ -128,7 +130,7 @@ export default function LogisticsPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border">
+            <Card className="editorial-card">
               <CardContent className="p-6">
                 <MapPin className="h-8 w-8 text-accent mb-3" />
                 <h3 className="font-semibold text-lg mb-2">Barcoded Locations</h3>
@@ -138,7 +140,7 @@ export default function LogisticsPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border">
+            <Card className="editorial-card">
               <CardContent className="p-6">
                 <BarChart className="h-8 w-8 text-accent mb-3" />
                 <h3 className="font-semibold text-lg mb-2">Regular Cycle Counts</h3>
@@ -148,7 +150,7 @@ export default function LogisticsPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border">
+            <Card className="editorial-card">
               <CardContent className="p-6">
                 <Warehouse className="h-8 w-8 text-accent mb-3" />
                 <h3 className="font-semibold text-lg mb-2">Scalable Capacity</h3>
@@ -158,7 +160,7 @@ export default function LogisticsPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border">
+            <Card className="editorial-card">
               <CardContent className="p-6">
                 <Truck className="h-8 w-8 text-accent mb-3" />
                 <h3 className="font-semibold text-lg mb-2">Multiple Shipping Options</h3>
@@ -168,7 +170,7 @@ export default function LogisticsPage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border">
+            <Card className="editorial-card">
               <CardContent className="p-6">
                 <Thermometer className="h-8 w-8 text-accent mb-3" />
                 <h3 className="font-semibold text-lg mb-2">Climate Control</h3>
@@ -182,7 +184,7 @@ export default function LogisticsPage() {
       </section>
 
       {/* Location Section */}
-      <section className="py-16 md:py-24 bg-muted">
+      <section className="section-shell bg-muted">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto text-center">
             <MapPin className="h-12 w-12 text-accent mx-auto mb-6" />
@@ -200,7 +202,7 @@ export default function LogisticsPage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-primary text-primary-foreground">
+      <section className="section-shell dark-panel">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Plan Your Next Shipment</h2>
           <p className="text-base md:text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto leading-relaxed">

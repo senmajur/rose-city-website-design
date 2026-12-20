@@ -16,41 +16,43 @@ export default function HomePage() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="relative bg-primary text-primary-foreground py-20 md:py-32 overflow-hidden">
+      <section className="page-hero">
         {/* Video Background */}
-        <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover">
+        <video autoPlay loop muted playsInline className="hero-video" aria-hidden="true">
           <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2e89dbcb-06ed-40a9-8633-d09359fe19ff-H9YFIb46woBoDU6PdUmUFHDvBo62RM.mp4" type="video/mp4" />
         </video>
 
-        <div className="absolute inset-0 bg-primary/80 dark:bg-primary/65" />
+        <div className="absolute inset-0 bg-primary/20" aria-hidden="true" />
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl relative z-10">
+          <div className="hero-content">
+            <div className="hero-copy">
             <ScrollReveal direction="up">
-              <h1 className="text-2xl md:text-6xl font-bold mb-6 text-balance leading-tight">
+              <h1 className="mb-6 text-balance">
                 Trusted Canadian Importer, Distributor, and Fulfillment Partner
               </h1>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={100}>
-              <p className="text-sm md:text-xl text-primary-foreground/90 mb-8 leading-relaxed max-w-2xl">
+              <p className="mb-8 max-w-2xl text-base leading-relaxed text-primary-foreground/80 md:text-xl">
                 CBSA-registered importer offering compliant cross-border sourcing, flexible warehousing, and coast-to-coast fulfillment. We help international brands win in Canada with reliable importing, responsive distribution, and professional logistics support.
               </p>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={200}>
               <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" asChild>
+                <Button size="lg" className="rounded-full bg-accent px-7 text-accent-foreground shadow-[0_12px_28px_oklch(0.66_0.145_47_/_0.2)] hover:bg-accent/90" asChild>
                   <Link href="/contact">Partner With Us</Link>
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
-                  className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 bg-transparent"
+                  className="rounded-full border-primary-foreground/30 bg-primary-foreground/5 text-primary-foreground hover:bg-primary-foreground/15"
                   asChild
                 >
                   <Link href="/capabilities">Request Pricing</Link>
                 </Button>
               </div>
             </ScrollReveal>
+            </div>
           </div>
         </div>
         <ParallaxScroll speed={-0.3} className="absolute top-20 right-0 w-96 h-96 opacity-10 z-10">
@@ -59,12 +61,12 @@ export default function HomePage() {
       </section>
 
       {/* Core Value Cards */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="section-shell bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch auto-rows-fr">
             <ScrollReveal direction="up" delay={0}>
               <ParallaxMouse strength={10}>
-                <Card className="border-border hover:shadow-lg transition-shadow h-full flex flex-col">
+                <Card className="editorial-card h-full flex flex-col">
                   <CardContent className="p-6 flex-1 flex flex-col">
                     <Package className="h-10 w-10 text-accent mb-4" />
                     <h3 className="font-semibold text-lg mb-2">End-to-End Trade Solutions</h3>
@@ -78,7 +80,7 @@ export default function HomePage() {
 
             <ScrollReveal direction="up" delay={100}>
               <ParallaxMouse strength={10}>
-                <Card className="border-border hover:shadow-lg transition-shadow h-full flex flex-col">
+                <Card className="editorial-card h-full flex flex-col">
                   <CardContent className="p-6 flex-1 flex flex-col">
                     <Shield className="h-10 w-10 text-accent mb-4" />
                     <h3 className="font-semibold text-lg mb-2">Certified Importing & Compliance</h3>
@@ -92,7 +94,7 @@ export default function HomePage() {
 
             <ScrollReveal direction="up" delay={200}>
               <ParallaxMouse strength={10}>
-                <Card className="border-border hover:shadow-lg transition-shadow h-full flex flex-col">
+                <Card className="editorial-card h-full flex flex-col">
                   <CardContent className="p-6 flex-1 flex flex-col">
                     <Warehouse className="h-10 w-10 text-accent mb-4" />
                     <h3 className="font-semibold text-lg mb-2">10,000 sq ft Scalable Storage</h3>
@@ -107,7 +109,7 @@ export default function HomePage() {
 
             <ScrollReveal direction="up" delay={300}>
               <ParallaxMouse strength={10}>
-                <Card className="border-border hover:shadow-lg transition-shadow h-full flex flex-col">
+                <Card className="editorial-card h-full flex flex-col">
                   <CardContent className="p-6 flex-1 flex flex-col">
                     <Truck className="h-10 w-10 text-accent mb-4" />
                     <h3 className="font-semibold text-lg mb-2">Nationwide Fulfillment Network</h3>
@@ -123,7 +125,7 @@ export default function HomePage() {
       </section>
 
       {/* Why Choose Section */}
-      <section className="py-16 md:py-24 bg-muted relative overflow-hidden">
+      <section className="section-shell bg-muted relative overflow-hidden">
         <ParallaxScroll speed={0.2} className="absolute bottom-0 left-0 w-96 h-96 opacity-5">
           <div className="w-full h-full bg-primary rounded-full blur-3xl" />
         </ParallaxScroll>
@@ -198,7 +200,7 @@ export default function HomePage() {
       </section>
 
       {/* Industries Section */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="section-shell bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollReveal direction="up">
             <div className="max-w-3xl mx-auto text-center mb-12">
@@ -213,7 +215,7 @@ export default function HomePage() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
             <ScrollReveal direction="up" delay={0}>
               <ParallaxMouse strength={8}>
-                <Card className="text-center border-border hover:shadow-lg transition-shadow">
+                <Card className="editorial-card text-center">
                   <CardContent className="p-6">
                     <Globe className="h-8 w-8 text-accent mx-auto mb-3" />
                     <h3 className="font-semibold">Cosmetics</h3>
@@ -224,7 +226,7 @@ export default function HomePage() {
 
             <ScrollReveal direction="up" delay={100}>
               <ParallaxMouse strength={8}>
-                <Card className="text-center border-border hover:shadow-lg transition-shadow">
+                <Card className="editorial-card text-center">
                   <CardContent className="p-6">
                     <Shield className="h-8 w-8 text-accent mx-auto mb-3" />
                     <h3 className="font-semibold">Safety Equipment</h3>
@@ -235,7 +237,7 @@ export default function HomePage() {
 
             <ScrollReveal direction="up" delay={200}>
               <ParallaxMouse strength={8}>
-                <Card className="text-center border-border hover:shadow-lg transition-shadow">
+                <Card className="editorial-card text-center">
                   <CardContent className="p-6">
                     <Package className="h-8 w-8 text-accent mx-auto mb-3" />
                     <h3 className="font-semibold">Office Supplies</h3>
@@ -246,7 +248,7 @@ export default function HomePage() {
 
             <ScrollReveal direction="up" delay={300}>
               <ParallaxMouse strength={8}>
-                <Card className="text-center border-border hover:shadow-lg transition-shadow">
+                <Card className="editorial-card text-center">
                   <CardContent className="p-6">
                     <Warehouse className="h-8 w-8 text-accent mx-auto mb-3" />
                     <h3 className="font-semibold">Consumer Goods</h3>
@@ -259,7 +261,7 @@ export default function HomePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-primary text-primary-foreground relative overflow-hidden">
+      <section className="section-shell dark-panel relative overflow-hidden">
         <ParallaxScroll speed={-0.2} className="absolute top-0 right-1/4 w-64 h-64 opacity-10">
           <div className="w-full h-full bg-accent rounded-full blur-3xl" />
         </ParallaxScroll>
@@ -275,14 +277,14 @@ export default function HomePage() {
             </p>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={200}>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" asChild>
+            <div className="flex flex-col justify-center gap-4 sm:flex-row">
+              <Button size="lg" className="rounded-full bg-accent px-7 text-accent-foreground hover:bg-accent/90" asChild>
                 <Link href="/contact">Get Started</Link>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 bg-transparent"
+                className="rounded-full border-primary-foreground/30 bg-primary-foreground/5 text-primary-foreground hover:bg-primary-foreground/15"
                 asChild
               >
                 <Link href="/capabilities">View Our Capabilities</Link>

@@ -16,13 +16,21 @@ export function ScrollReveal({ children, direction = "up", delay = 0, className 
     const element = elementRef.current
     if (!element) return
 
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    if (reduceMotion) {
+      element.classList.add("scroll-reveal-visible")
+      return
+    }
+
+    let timeoutId: number | undefined
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            setTimeout(() => {
+            timeoutId = window.setTimeout(() => {
               element.classList.add("scroll-reveal-visible")
             }, delay)
+            observer.unobserve(element)
           }
         })
       },
@@ -34,7 +42,10 @@ export function ScrollReveal({ children, direction = "up", delay = 0, className 
 
     observer.observe(element)
 
-    return () => observer.disconnect()
+    return () => {
+      observer.disconnect()
+      if (timeoutId !== undefined) window.clearTimeout(timeoutId)
+    }
   }, [delay])
 
   const getInitialTransform = () => {

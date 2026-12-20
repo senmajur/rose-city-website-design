@@ -15,6 +15,8 @@ export function ParallaxScroll({ children, speed = 0.5, className = "" }: Parall
     const element = elementRef.current
     if (!element) return
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
     const handleScroll = () => {
       const rect = element.getBoundingClientRect()
       const scrolled = window.scrollY

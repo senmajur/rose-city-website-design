@@ -11,27 +11,29 @@ export default function MarketplacePage() {
       <Navigation />
 
       {/* Hero Section */}
-      <section className="bg-primary text-primary-foreground py-16 md:py-24 relative overflow-hidden">
+      <section className="page-hero">
         {/* Video Background */}
-        <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover">
+        <video autoPlay loop muted playsInline className="hero-video" aria-hidden="true">
           <source src="/videos/Brand Partner.mp4" type="video/mp4" />
         </video>
 
-        <div className="absolute inset-0 bg-primary/80 dark:bg-primary/65" />
+        <div className="absolute inset-0 bg-primary/20" aria-hidden="true" />
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="max-w-3xl">
-            <h1 className="text-2xl md:text-5xl font-bold mb-6 text-balance">Marketplace Enablement for Brands</h1>
-            <p className="text-base md:text-lg text-primary-foreground/90 leading-relaxed">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="hero-content">
+            <div className="hero-copy max-w-3xl">
+            <h1 className="mb-6 text-balance">Marketplace Enablement for Brands</h1>
+            <p className="text-base leading-relaxed text-primary-foreground/80 md:text-lg">
               We help brands grow their online presence across major marketplaces with comprehensive advertising,
               content optimization, and strategic support tailored to your niche.
             </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Overview Section */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="section-shell bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Grow Your Brand Online</h2>
@@ -42,7 +44,7 @@ export default function MarketplacePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <Card className="border-border hover:shadow-lg transition-shadow">
+            <Card className="editorial-card">
               <CardContent className="p-6">
                 <Megaphone className="h-10 w-10 text-accent mb-4" />
                 <h3 className="font-semibold text-lg mb-3">Advertising & Campaign Management</h3>
@@ -53,7 +55,7 @@ export default function MarketplacePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border hover:shadow-lg transition-shadow">
+            <Card className="editorial-card">
               <CardContent className="p-6">
                 <Target className="h-10 w-10 text-accent mb-4" />
                 <h3 className="font-semibold text-lg mb-3">Content Optimization</h3>
@@ -63,7 +65,7 @@ export default function MarketplacePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border hover:shadow-lg transition-shadow">
+            <Card className="editorial-card">
               <CardContent className="p-6">
                 <Users className="h-10 w-10 text-accent mb-4" />
                 <h3 className="font-semibold text-lg mb-3">UGC & Influencer Collaboration</h3>
@@ -74,7 +76,7 @@ export default function MarketplacePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border hover:shadow-lg transition-shadow">
+            <Card className="editorial-card">
               <CardContent className="p-6">
                 <Shield className="h-10 w-10 text-accent mb-4" />
                 <h3 className="font-semibold text-lg mb-3">MAP Policy Monitoring</h3>
@@ -84,7 +86,7 @@ export default function MarketplacePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border hover:shadow-lg transition-shadow">
+            <Card className="editorial-card">
               <CardContent className="p-6">
                 <BarChart className="h-10 w-10 text-accent mb-4" />
                 <h3 className="font-semibold text-lg mb-3">Reporting & Analytics</h3>
@@ -95,7 +97,7 @@ export default function MarketplacePage() {
               </CardContent>
             </Card>
 
-            <Card className="border-border hover:shadow-lg transition-shadow">
+            <Card className="editorial-card">
               <CardContent className="p-6">
                 <TrendingUp className="h-10 w-10 text-accent mb-4" />
                 <h3 className="font-semibold text-lg mb-3">Strategic Growth Planning</h3>
@@ -109,7 +111,7 @@ export default function MarketplacePage() {
       </section>
 
       {/* How We Help Section */}
-      <section className="py-16 md:py-24 bg-muted">
+      <section className="section-shell bg-muted">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <h2 className="text-2xl md:text-4xl font-bold mb-8 text-center">How We Help Brands Succeed</h2>
@@ -172,7 +174,7 @@ export default function MarketplacePage() {
       </section>
 
       {/* Benefits Section */}
-      <section className="py-16 md:py-24 bg-background">
+      <section className="section-shell bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-12">
             <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Why Partner With Us</h2>
@@ -243,7 +245,7 @@ export default function MarketplacePage() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-16 md:py-24 bg-primary text-primary-foreground">
+      <section className="section-shell dark-panel">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Schedule a Brand Strategy Call</h2>
           <p className="text-base md:text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto leading-relaxed">
