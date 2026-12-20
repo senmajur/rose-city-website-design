@@ -17,13 +17,12 @@ export default function MarketplacePage() {
           <source src="/videos/Brand Partner.mp4" type="video/mp4" />
         </video>
 
-        <div className="absolute inset-0 bg-primary/20" aria-hidden="true" />
-
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hero-content">
             <div className="hero-copy max-w-3xl">
+            <div className="hero-kicker">Brand Partner</div>
             <h1 className="mb-6 text-balance">Marketplace Enablement for Brands</h1>
-            <p className="text-base leading-relaxed text-primary-foreground/80 md:text-lg">
+            <p>
               We help brands grow their online presence across major marketplaces with comprehensive advertising,
               content optimization, and strategic support tailored to your niche.
             </p>
@@ -35,20 +34,21 @@ export default function MarketplacePage() {
       {/* Overview Section */}
       <section className="section-shell bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Grow Your Brand Online</h2>
-            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+          <div className="section-heading section-heading-center mb-14">
+            <h2>Grow Your Brand Online</h2>
+            <p>
               Rose City Distribution Group provides end-to-end marketplace enablement services to help brands succeed in
               the competitive online retail landscape.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             <Card className="editorial-card">
-              <CardContent className="p-6">
-                <Megaphone className="h-10 w-10 text-accent mb-4" />
-                <h3 className="font-semibold text-lg mb-3">Advertising & Campaign Management</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+              <CardContent className="feature-card">
+                <span className="feature-index">01</span>
+                <div className="feature-icon"><Megaphone className="h-6 w-6" /></div>
+                <h3>Advertising &amp; Campaign Management</h3>
+                <p>
                   Strategic advertising campaigns designed to maximize visibility and drive sales across marketplace
                   platforms.
                 </p>
@@ -56,20 +56,22 @@ export default function MarketplacePage() {
             </Card>
 
             <Card className="editorial-card">
-              <CardContent className="p-6">
-                <Target className="h-10 w-10 text-accent mb-4" />
-                <h3 className="font-semibold text-lg mb-3">Content Optimization</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+              <CardContent className="feature-card">
+                <span className="feature-index">02</span>
+                <div className="feature-icon"><Target className="h-6 w-6" /></div>
+                <h3>Content Optimization</h3>
+                <p>
                   Professional listing optimization with compelling copy, high-quality images, and SEO-focused keywords.
                 </p>
               </CardContent>
             </Card>
 
             <Card className="editorial-card">
-              <CardContent className="p-6">
-                <Users className="h-10 w-10 text-accent mb-4" />
-                <h3 className="font-semibold text-lg mb-3">UGC & Influencer Collaboration</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+              <CardContent className="feature-card">
+                <span className="feature-index">03</span>
+                <div className="feature-icon"><Users className="h-6 w-6" /></div>
+                <h3>UGC &amp; Influencer Collaboration</h3>
+                <p>
                   Connect with influencers and leverage user-generated content in your brand's niche to build
                   authenticity.
                 </p>
@@ -77,20 +79,22 @@ export default function MarketplacePage() {
             </Card>
 
             <Card className="editorial-card">
-              <CardContent className="p-6">
-                <Shield className="h-10 w-10 text-accent mb-4" />
-                <h3 className="font-semibold text-lg mb-3">MAP Policy Monitoring</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+              <CardContent className="feature-card">
+                <span className="feature-index">04</span>
+                <div className="feature-icon"><Shield className="h-6 w-6" /></div>
+                <h3>MAP Policy Monitoring</h3>
+                <p>
                   Proactive monitoring and enforcement of Minimum Advertised Price policies to protect brand value.
                 </p>
               </CardContent>
             </Card>
 
             <Card className="editorial-card">
-              <CardContent className="p-6">
-                <BarChart className="h-10 w-10 text-accent mb-4" />
-                <h3 className="font-semibold text-lg mb-3">Reporting & Analytics</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+              <CardContent className="feature-card">
+                <span className="feature-index">05</span>
+                <div className="feature-icon"><BarChart className="h-6 w-6" /></div>
+                <h3>Reporting &amp; Analytics</h3>
+                <p>
                   Comprehensive dashboards with actionable insights on sales performance, advertising ROI, and market
                   trends.
                 </p>
@@ -98,10 +102,11 @@ export default function MarketplacePage() {
             </Card>
 
             <Card className="editorial-card">
-              <CardContent className="p-6">
-                <TrendingUp className="h-10 w-10 text-accent mb-4" />
-                <h3 className="font-semibold text-lg mb-3">Strategic Growth Planning</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+              <CardContent className="feature-card">
+                <span className="feature-index">06</span>
+                <div className="feature-icon"><TrendingUp className="h-6 w-6" /></div>
+                <h3>Strategic Growth Planning</h3>
+                <p>
                   Data-driven strategies to expand your marketplace presence and increase market share.
                 </p>
               </CardContent>
@@ -113,12 +118,12 @@ export default function MarketplacePage() {
       {/* How We Help Section */}
       <section className="section-shell bg-muted">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-2xl md:text-4xl font-bold mb-8 text-center">How We Help Brands Succeed</h2>
+          <div className="content-panel mx-auto max-w-4xl">
+            <h2 className="mb-10 text-center text-[clamp(2rem,4vw,3.8rem)] font-medium leading-none">How We Help Brands Succeed</h2>
 
             <div className="space-y-8">
-              <div className="flex gap-6">
-                <div className="flex-shrink-0 w-12 h-12 bg-accent text-accent-foreground rounded-full flex items-center justify-center font-bold">
+              <div className="flex gap-6 border-t border-border/70 pt-6 first:border-t-0 first:pt-0">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-accent/45 bg-accent/10 font-mono font-bold text-accent">
                   1
                 </div>
                 <div>
@@ -130,8 +135,8 @@ export default function MarketplacePage() {
                 </div>
               </div>
 
-              <div className="flex gap-6">
-                <div className="flex-shrink-0 w-12 h-12 bg-accent text-accent-foreground rounded-full flex items-center justify-center font-bold">
+              <div className="flex gap-6 border-t border-border/70 pt-6">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-accent/45 bg-accent/10 font-mono font-bold text-accent">
                   2
                 </div>
                 <div>
@@ -143,8 +148,8 @@ export default function MarketplacePage() {
                 </div>
               </div>
 
-              <div className="flex gap-6">
-                <div className="flex-shrink-0 w-12 h-12 bg-accent text-accent-foreground rounded-full flex items-center justify-center font-bold">
+              <div className="flex gap-6 border-t border-border/70 pt-6">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-accent/45 bg-accent/10 font-mono font-bold text-accent">
                   3
                 </div>
                 <div>
@@ -156,8 +161,8 @@ export default function MarketplacePage() {
                 </div>
               </div>
 
-              <div className="flex gap-6">
-                <div className="flex-shrink-0 w-12 h-12 bg-accent text-accent-foreground rounded-full flex items-center justify-center font-bold">
+              <div className="flex gap-6 border-t border-border/70 pt-6">
+                <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-2xl border border-accent/45 bg-accent/10 font-mono font-bold text-accent">
                   4
                 </div>
                 <div>
@@ -176,18 +181,18 @@ export default function MarketplacePage() {
       {/* Benefits Section */}
       <section className="section-shell bg-background">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl mx-auto text-center mb-12">
-            <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Why Partner With Us</h2>
-            <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+          <div className="section-heading section-heading-center mb-14">
+            <h2>Why Partner With Us</h2>
+            <p>
               Our marketplace enablement services are designed to help brands of all sizes succeed in the competitive
               online retail environment.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+          <div className="grid grid-cols-1 gap-x-10 gap-y-8 md:grid-cols-2">
             <div className="flex gap-4">
               <div className="flex-shrink-0">
-                <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+                <div className="feature-icon m-0 h-11 w-11 rounded-xl">
                   <TrendingUp className="h-6 w-6 text-accent" />
                 </div>
               </div>
@@ -201,7 +206,7 @@ export default function MarketplacePage() {
 
             <div className="flex gap-4">
               <div className="flex-shrink-0">
-                <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+                <div className="feature-icon m-0 h-11 w-11 rounded-xl">
                   <Users className="h-6 w-6 text-accent" />
                 </div>
               </div>
@@ -215,7 +220,7 @@ export default function MarketplacePage() {
 
             <div className="flex gap-4">
               <div className="flex-shrink-0">
-                <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+                <div className="feature-icon m-0 h-11 w-11 rounded-xl">
                   <BarChart className="h-6 w-6 text-accent" />
                 </div>
               </div>
@@ -229,7 +234,7 @@ export default function MarketplacePage() {
 
             <div className="flex gap-4">
               <div className="flex-shrink-0">
-                <div className="w-10 h-10 bg-accent/10 rounded-lg flex items-center justify-center">
+                <div className="feature-icon m-0 h-11 w-11 rounded-xl">
                   <Shield className="h-6 w-6 text-accent" />
                 </div>
               </div>
@@ -248,17 +253,17 @@ export default function MarketplacePage() {
       <section className="section-shell dark-panel">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Schedule a Brand Strategy Call</h2>
-          <p className="text-base md:text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
             Let's discuss how we can help your brand grow its marketplace presence and increase sales.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground" asChild>
+            <Button size="lg" className="nav-cta px-7" asChild>
               <Link href="/contact">Contact Us Today</Link>
             </Button>
             <Button
               size="lg"
               variant="outline"
-              className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 bg-transparent"
+              className="rounded-full border-white/35 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
               asChild
             >
               <Link href="/capabilities">View All Services</Link>

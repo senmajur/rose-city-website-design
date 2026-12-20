@@ -26,7 +26,7 @@ export function Navigation() {
     <nav className="site-nav" aria-label="Primary navigation">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="site-nav-inner">
-          <Link href="/" className="rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+          <Link href="/" className="logo-link">
             <Image
               src="/logo.png"
               alt="Rose City Distribution Group"
@@ -49,15 +49,15 @@ export function Navigation() {
               </Link>
             ))}
             <ThemeToggle />
-            <Button className="rounded-full bg-accent px-5 text-accent-foreground shadow-[0_8px_22px_oklch(0.66_0.145_47_/_0.2)] hover:bg-accent/90" asChild>
+            <Button className="nav-cta" asChild>
               <Link href="/contact">Get Started</Link>
             </Button>
           </div>
 
-          <div className="flex items-center gap-2 md:hidden">
+          <div className="mobile-controls flex items-center gap-2 md:hidden">
             <ThemeToggle />
             <button
-              className="rounded-full p-2 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="rounded-xl border border-border/70 p-2 transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
               aria-expanded={mobileMenuOpen}
@@ -82,7 +82,7 @@ export function Navigation() {
                 </Link>
               ))}
             </div>
-            <Button className="mt-4 w-full rounded-full bg-accent text-accent-foreground hover:bg-accent/90" asChild>
+            <Button className="nav-cta mt-4 w-full" asChild>
               <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
                 Get Started
               </Link>

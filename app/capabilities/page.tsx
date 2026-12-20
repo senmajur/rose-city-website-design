@@ -22,8 +22,6 @@ export default function CapabilitiesPage() {
           <source src="/videos/capabilities.mp4" type="video/mp4" />
         </video>
 
-        <div className="absolute inset-0 bg-primary/20" aria-hidden="true" />
-
         <ParallaxScroll speed={-0.3} className="absolute top-10 left-0 w-80 h-80 opacity-10 z-20">
           <div className="w-full h-full bg-accent/30 rounded-full blur-3xl" />
         </ParallaxScroll>
@@ -32,12 +30,13 @@ export default function CapabilitiesPage() {
           <div className="hero-content">
             <div className="hero-copy max-w-3xl">
             <ScrollReveal direction="up">
+              <div className="hero-kicker">Capabilities</div>
               <h1 className="mb-6 text-balance">
                 Comprehensive Import & Distribution Capabilities
               </h1>
             </ScrollReveal>
             <ScrollReveal direction="up" delay={100}>
-              <p className="text-base leading-relaxed text-primary-foreground/80 md:text-lg">
+              <p>
                 Rose City Distribution Group delivers complete trade solutions for brands and retailers navigating the
                 Canadian market. Our CBSA-registered status and temperature controlled facilities ensure your products
                 move smoothly from origin to destination with full compliance and care.
@@ -53,16 +52,16 @@ export default function CapabilitiesPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <ScrollReveal direction="left" delay={0}>
-              <div className="space-y-6">
+              <div className="content-panel h-full space-y-6">
                 <div className="flex items-start gap-4">
                   <ParallaxMouse strength={5}>
-                    <div className="bg-accent/10 p-3 rounded-lg">
+                    <div className="feature-icon m-0 h-12 w-12 rounded-2xl">
                       <Globe className="h-8 w-8 text-accent" />
                     </div>
                   </ParallaxMouse>
                   <div>
-                    <div className="text-sm font-semibold text-accent mb-2">01</div>
-                    <h2 className="text-xl md:text-2xl font-bold mb-4">Importing & Exporting</h2>
+                    <div className="mb-2 text-sm font-semibold text-accent">01</div>
+                    <h2 className="mb-4 text-xl font-bold md:text-2xl">Importing &amp; Exporting</h2>
                   </div>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
@@ -91,16 +90,16 @@ export default function CapabilitiesPage() {
             </ScrollReveal>
 
             <ScrollReveal direction="right" delay={0}>
-              <div className="space-y-6">
+              <div className="content-panel h-full space-y-6">
                 <div className="flex items-start gap-4">
                   <ParallaxMouse strength={5}>
-                    <div className="bg-accent/10 p-3 rounded-lg">
+                    <div className="feature-icon m-0 h-12 w-12 rounded-2xl">
                       <Users className="h-8 w-8 text-accent" />
                     </div>
                   </ParallaxMouse>
                   <div>
-                    <div className="text-sm font-semibold text-accent mb-2">02</div>
-                    <h2 className="text-xl md:text-2xl font-bold mb-4">Wholesale & Retail Distribution</h2>
+                    <div className="mb-2 text-sm font-semibold text-accent">02</div>
+                    <h2 className="mb-4 text-xl font-bold md:text-2xl">Wholesale &amp; Retail Distribution</h2>
                   </div>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
@@ -125,16 +124,16 @@ export default function CapabilitiesPage() {
             </ScrollReveal>
 
             <ScrollReveal direction="left" delay={100}>
-              <div className="space-y-6">
+              <div className="content-panel h-full space-y-6">
                 <div className="flex items-start gap-4">
                   <ParallaxMouse strength={5}>
-                    <div className="bg-accent/10 p-3 rounded-lg">
+                    <div className="feature-icon m-0 h-12 w-12 rounded-2xl">
                       <Shield className="h-8 w-8 text-accent" />
                     </div>
                   </ParallaxMouse>
                   <div>
-                    <div className="text-sm font-semibold text-accent mb-2">03</div>
-                    <h2 className="text-xl md:text-2xl font-bold mb-4">Quality & Compliance</h2>
+                    <div className="mb-2 text-sm font-semibold text-accent">03</div>
+                    <h2 className="mb-4 text-xl font-bold md:text-2xl">Quality &amp; Compliance</h2>
                   </div>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
@@ -161,16 +160,16 @@ export default function CapabilitiesPage() {
             </ScrollReveal>
 
             <ScrollReveal direction="right" delay={100}>
-              <div className="space-y-6">
+              <div className="content-panel h-full space-y-6">
                 <div className="flex items-start gap-4">
                   <ParallaxMouse strength={5}>
-                    <div className="bg-accent/10 p-3 rounded-lg">
+                    <div className="feature-icon m-0 h-12 w-12 rounded-2xl">
                       <TrendingUp className="h-8 w-8 text-accent" />
                     </div>
                   </ParallaxMouse>
                   <div>
-                    <div className="text-sm font-semibold text-accent mb-2">04</div>
-                    <h2 className="text-xl md:text-2xl font-bold mb-4">Service Excellence</h2>
+                    <div className="mb-2 text-sm font-semibold text-accent">04</div>
+                    <h2 className="mb-4 text-xl font-bold md:text-2xl">Service Excellence</h2>
                   </div>
                 </div>
                 <p className="text-muted-foreground leading-relaxed">
@@ -209,21 +208,22 @@ export default function CapabilitiesPage() {
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
           <ScrollReveal direction="up">
-            <div className="max-w-3xl mx-auto text-center mb-12">
-              <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Service-Level Standards</h2>
-              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+            <div className="section-heading section-heading-center mb-14">
+              <h2>Service-Level Standards</h2>
+              <p>
                 We maintain rigorous standards to ensure your products are handled with care and delivered on time.
               </p>
             </div>
           </ScrollReveal>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
             <ScrollReveal direction="up" delay={0}>
               <ParallaxMouse strength={8}>
                   <Card className="editorial-card h-full">
-                  <CardContent className="p-6">
-                    <h3 className="font-semibold text-lg mb-3">Order Processing</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
+                  <CardContent className="feature-card">
+                    <span className="feature-index">01</span>
+                    <h3>Order Processing</h3>
+                    <p>
                       In-stock orders ship within 24-48 hours. Configurable timelines available for high-volume partners
                       and seasonal requirements.
                     </p>
@@ -235,9 +235,10 @@ export default function CapabilitiesPage() {
             <ScrollReveal direction="up" delay={100}>
               <ParallaxMouse strength={8}>
                   <Card className="editorial-card h-full">
-                  <CardContent className="p-6">
-                    <h3 className="font-semibold text-lg mb-3">Exception Management</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
+                  <CardContent className="feature-card">
+                    <span className="feature-index">02</span>
+                    <h3>Exception Management</h3>
+                    <p>
                       Proactive communication on any order issues, stock discrepancies, or shipping delays with
                       immediate resolution planning.
                     </p>
@@ -249,9 +250,10 @@ export default function CapabilitiesPage() {
             <ScrollReveal direction="up" delay={200}>
               <ParallaxMouse strength={8}>
                   <Card className="editorial-card h-full">
-                  <CardContent className="p-6">
-                    <h3 className="font-semibold text-lg mb-3">Returns & RMA</h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed">
+                  <CardContent className="feature-card">
+                    <span className="feature-index">03</span>
+                    <h3>Returns &amp; RMA</h3>
+                    <p>
                       Clear return merchandise authorization process with inspection, restocking assessment, and
                       coordinated vendor communication.
                     </p>
@@ -270,20 +272,20 @@ export default function CapabilitiesPage() {
             <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Request Our Line Sheet</h2>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={100}>
-            <p className="text-base md:text-lg text-primary-foreground/90 mb-8 max-w-2xl mx-auto leading-relaxed">
+            <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
               Discover the full range of products and services we offer. Contact us today to receive our comprehensive
               line sheet.
             </p>
           </ScrollReveal>
           <ScrollReveal direction="up" delay={200}>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="rounded-full bg-accent px-7 text-accent-foreground hover:bg-accent/90" asChild>
+            <Button size="lg" className="nav-cta px-7" asChild>
                 <Link href="/contact">Request Pricing</Link>
               </Button>
               <Button
                 size="lg"
                 variant="outline"
-                className="border-primary-foreground/20 text-primary-foreground hover:bg-primary-foreground/10 bg-transparent"
+                className="rounded-full border-white/35 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
                 asChild
               >
                 <Link href="/logistics">View Logistics</Link>

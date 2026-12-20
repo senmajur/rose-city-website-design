@@ -40,8 +40,9 @@ export default function ContactPage() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hero-content justify-center text-center">
             <div className="hero-copy max-w-3xl">
+            <div className="hero-kicker">Start a conversation</div>
             <h1 className="mb-6 text-balance">Contact Rose City Distribution Group</h1>
-            <p className="text-base leading-relaxed text-primary-foreground/80 md:text-lg">
+            <p>
               We typically reply within one business day. Share your line card, request our product list, or tell us how
               we can support your distribution needs.
             </p>
@@ -53,12 +54,12 @@ export default function ContactPage() {
       {/* Contact Info Cards */}
       <section className="section-shell bg-background py-16 md:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            <Card className="editorial-card">
-              <CardContent className="p-6 text-center">
-                <MapPin className="h-10 w-10 text-accent mx-auto mb-4" />
-                <h3 className="font-semibold text-lg mb-2">Address</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            <Card className="contact-card">
+              <CardContent className="flex min-w-0 flex-col items-center p-0">
+                <div className="feature-icon mb-5 h-12 w-12 rounded-2xl"><MapPin className="h-6 w-6" /></div>
+                <h3 className="mb-2 text-lg font-semibold">Address</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
                   390 Victoria Ave N<br />
                   Hamilton, ON
                   <br />
@@ -67,23 +68,23 @@ export default function ContactPage() {
               </CardContent>
             </Card>
 
-            <Card className="editorial-card">
-              <CardContent className="p-6 text-center">
-                <Mail className="h-10 w-10 text-accent mx-auto mb-4" />
-                <h3 className="font-semibold text-lg mb-2">Email</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  <a href="mailto:info@rosecitydistributiongroup.com" className="text-accent hover:underline">
+            <Card className="contact-card">
+              <CardContent className="flex min-w-0 flex-col items-center p-0">
+                <div className="feature-icon mb-5 h-12 w-12 rounded-2xl"><Mail className="h-6 w-6" /></div>
+                <h3 className="mb-2 text-lg font-semibold">Email</h3>
+                <p className="w-full text-sm leading-relaxed text-muted-foreground">
+                  <a href="mailto:info@rosecitydistributiongroup.com" className="contact-link">
                     info@rosecitydistributiongroup.com
                   </a>
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="editorial-card">
-              <CardContent className="p-6 text-center">
-                <Clock className="h-10 w-10 text-accent mx-auto mb-4" />
-                <h3 className="font-semibold text-lg mb-2">Response Time</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+            <Card className="contact-card">
+              <CardContent className="flex min-w-0 flex-col items-center p-0">
+                <div className="feature-icon mb-5 h-12 w-12 rounded-2xl"><Clock className="h-6 w-6" /></div>
+                <h3 className="mb-2 text-lg font-semibold">Response Time</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">
                   We typically respond within
                   <br />
                   one business day
@@ -98,9 +99,9 @@ export default function ContactPage() {
       <section className="section-shell bg-muted py-16 md:py-24">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
-            <div className="text-center mb-12">
-              <h2 className="text-2xl md:text-4xl font-bold mb-4">Partnership Inquiry Form</h2>
-              <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
+            <div className="section-heading section-heading-center mb-12">
+              <h2>Partnership Inquiry Form</h2>
+              <p>
                 Fill out the form below and we'll get back to you as soon as possible.
               </p>
             </div>
@@ -108,7 +109,7 @@ export default function ContactPage() {
             <Card className="form-shell">
               <CardContent className="p-6 md:p-10">
                 <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="field-grid">
                     <div className="space-y-2">
                       <Label htmlFor="name">Your Name *</Label>
                       <Input
@@ -132,7 +133,7 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="field-grid">
                     <div className="space-y-2">
                       <Label htmlFor="email">Email *</Label>
                       <Input
@@ -158,7 +159,7 @@ export default function ContactPage() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div className="field-grid">
                     <div className="space-y-2">
                       <Label htmlFor="province">Province *</Label>
                       <Input
@@ -214,7 +215,7 @@ export default function ContactPage() {
                   <Button
                     type="submit"
                     size="lg"
-                    className="w-full bg-accent hover:bg-accent/90 text-accent-foreground"
+                    className="nav-cta h-12 w-full"
                   >
                     Submit Inquiry
                   </Button>
