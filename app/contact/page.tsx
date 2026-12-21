@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { MapPin, Mail, Clock } from "lucide-react"
 import { useState } from "react"
+import { ThreeScene } from "@/components/three-scene"
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -37,6 +38,7 @@ export default function ContactPage() {
 
       {/* Hero Section */}
       <section className="page-hero">
+        <ThreeScene variant="contact" className="webgl-scene-contact" />
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hero-content justify-center text-center">
             <div className="hero-copy max-w-3xl">

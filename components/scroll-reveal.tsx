@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useRef, type ReactNode } from "react"
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react"
 
 interface ScrollRevealProps {
   children: ReactNode
@@ -18,9 +18,19 @@ export function ScrollReveal({ children, direction = "up", delay = 0, className 
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     if (reduceMotion) {
+      element.dataset.revealState = "visible"
       element.classList.add("scroll-reveal-visible")
       return
     }
+
+    const isBelowFold = element.getBoundingClientRect().top > window.innerHeight * 0.92
+    if (!isBelowFold) {
+      element.dataset.revealState = "visible"
+      element.classList.add("scroll-reveal-visible")
+      return
+    }
+
+    element.dataset.revealState = "pending"
 
     let timeoutId: number | undefined
     const observer = new IntersectionObserver(
@@ -28,6 +38,7 @@ export function ScrollReveal({ children, direction = "up", delay = 0, className 
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             timeoutId = window.setTimeout(() => {
+              element.dataset.revealState = "visible"
               element.classList.add("scroll-reveal-visible")
             }, delay)
             observer.unobserve(element)
@@ -48,32 +59,12 @@ export function ScrollReveal({ children, direction = "up", delay = 0, className 
     }
   }, [delay])
 
-  const getInitialTransform = () => {
-    switch (direction) {
-      case "up":
-        return "translateY(40px)"
-      case "down":
-        return "translateY(-40px)"
-      case "left":
-        return "translateX(40px)"
-      case "right":
-        return "translateX(-40px)"
-      case "fade":
-        return "translateY(0)"
-      default:
-        return "translateY(40px)"
-    }
-  }
-
   return (
     <div
       ref={elementRef}
       className={`scroll-reveal ${className}`}
-      style={{
-        opacity: 0,
-        transform: getInitialTransform(),
-        transition: "opacity 0.6s ease-out, transform 0.6s ease-out",
-      }}
+      data-reveal-direction={direction}
+      style={{ "--reveal-delay": `${delay}ms` } as CSSProperties & { "--reveal-delay": string }}
     >
       {children}
     </div>

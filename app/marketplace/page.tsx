@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { TrendingUp, Target, Users, BarChart, Shield, Megaphone } from "lucide-react"
 import Link from "next/link"
+import { ThreeScene } from "@/components/three-scene"
+import { HeroVideo } from "@/components/hero-video"
 
 export default function MarketplacePage() {
   return (
@@ -13,9 +15,8 @@ export default function MarketplacePage() {
       {/* Hero Section */}
       <section className="page-hero">
         {/* Video Background */}
-        <video autoPlay loop muted playsInline className="hero-video" aria-hidden="true">
-          <source src="/videos/Brand Partner.mp4" type="video/mp4" />
-        </video>
+        <HeroVideo src="/videos/brand-partner-lite.mp4" poster="/posters/brand-partner.webp" />
+        <ThreeScene variant="marketplace" className="webgl-scene-marketplace" />
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hero-content">
