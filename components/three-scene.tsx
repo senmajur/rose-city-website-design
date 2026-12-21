@@ -16,64 +16,22 @@ const idle = (callback: () => void) => {
     requestIdleCallback?: (callback: () => void, options?: { timeout: number }) => number
     cancelIdleCallback?: (handle: number) => void
   }
+
   if (typeof browserWindow.requestIdleCallback === "function") {
-    const handle = browserWindow.requestIdleCallback(callback, { timeout: 1400 })
+    const handle = browserWindow.requestIdleCallback(callback, { timeout: 900 })
     return () => browserWindow.cancelIdleCallback?.(handle)
   }
 
-  const handle = window.setTimeout(callback, 220)
+  const handle = window.setTimeout(callback, 180)
   return () => window.clearTimeout(handle)
 }
 
-const routeSets: Record<SceneVariant, [number, number, number][]> = {
-  home: [
-    [-3.45, -0.94, -0.45],
-    [-2.35, -0.12, -0.16],
-    [-1.05, -0.62, -0.05],
-    [0.2, 0.42, 0.08],
-    [1.45, -0.1, 0.18],
-    [3.15, 0.84, -0.1],
-  ],
-  capabilities: [
-    [-3.15, 1.2, -0.35],
-    [-2.1, 0.26, -0.12],
-    [-0.65, -0.34, 0.02],
-    [0.65, 0.4, 0.1],
-    [2.15, 0.13, -0.1],
-    [3.18, 1.22, -0.3],
-  ],
-  logistics: [
-    [-3.5, -0.82, -0.44],
-    [-2.1, 0.3, -0.1],
-    [-0.82, -0.6, 0.08],
-    [0.42, 0.22, 0.12],
-    [1.62, -0.28, 0.05],
-    [3.3, 1.05, -0.28],
-  ],
-  marketplace: [
-    [-3.05, 1.04, -0.34],
-    [-1.9, 0.18, -0.1],
-    [-0.52, 0.82, 0.04],
-    [0.72, -0.08, 0.14],
-    [2.06, 0.58, -0.08],
-    [3.15, -0.02, -0.32],
-  ],
-  contact: [
-    [-3.08, -0.36, -0.38],
-    [-1.86, 0.58, -0.08],
-    [-0.48, -0.1, 0.08],
-    [0.86, 0.72, 0.12],
-    [2.02, -0.08, -0.08],
-    [3.2, 0.82, -0.32],
-  ],
-}
-
-const sceneSettings: Record<SceneVariant, { x: number; y: number; scale: number; globeX: number; accent: number }> = {
-  home: { x: 1.82, y: -0.05, scale: 0.76, globeX: -1.18, accent: 0xffa45d },
-  capabilities: { x: 1.76, y: -0.04, scale: 0.73, globeX: -1.12, accent: 0x78edff },
-  logistics: { x: 1.92, y: -0.02, scale: 0.8, globeX: -1.26, accent: 0xffa45d },
-  marketplace: { x: 1.78, y: -0.05, scale: 0.75, globeX: -1.14, accent: 0xffbe78 },
-  contact: { x: 2.04, y: -0.28, scale: 0.58, globeX: -1.02, accent: 0x78edff },
+const sceneSettings: Record<SceneVariant, { x: number; y: number; scale: number }> = {
+  home: { x: 0.18, y: -1.14, scale: 0.88 },
+  capabilities: { x: 0.12, y: -1.14, scale: 0.86 },
+  logistics: { x: 0.26, y: -1.14, scale: 0.92 },
+  marketplace: { x: 0.18, y: -1.14, scale: 0.88 },
+  contact: { x: 0.34, y: -1.14, scale: 0.68 },
 }
 
 const disposeMaterial = (material: unknown) => {
@@ -81,9 +39,18 @@ const disposeMaterial = (material: unknown) => {
     material.forEach((entry) => disposeMaterial(entry))
     return
   }
-  if (material && typeof material === "object" && "dispose" in material) {
-    ;(material as { dispose: () => void }).dispose()
+
+  if (!material || typeof material !== "object") return
+
+  const typedMaterial = material as {
+    map?: { dispose?: () => void } | null
+    bumpMap?: { dispose?: () => void } | null
+    dispose?: () => void
   }
+
+  typedMaterial.map?.dispose?.()
+  if (typedMaterial.bumpMap && typedMaterial.bumpMap !== typedMaterial.map) typedMaterial.bumpMap.dispose?.()
+  typedMaterial.dispose?.()
 }
 
 export function ThreeScene({ variant, className = "" }: ThreeSceneProps) {
@@ -127,18 +94,9 @@ export function ThreeScene({ variant, className = "" }: ThreeSceneProps) {
     let resizeObserver: ResizeObserver | null = null
     let intersectionObserver: IntersectionObserver | null = null
     let modelRoot: import("three").Group | null = null
-    let modelMeshes: Record<string, import("three").Object3D> = {}
     let world: import("three").Group | null = null
-    let routeGroup: import("three").Group | null = null
-    let routeCurve: import("three").CatmullRomCurve3 | null = null
-    let beacon: import("three").Mesh | null = null
-    let beaconRing: import("three").Mesh | null = null
-    let globeGroup: import("three").Group | null = null
-    let orbitalGroup: import("three").Group | null = null
-    let cargoGroup: import("three").Group | null = null
-    let particleField: import("three").Points | null = null
     let isVisible = true
-    let lastFrame = performance.now()
+    let lastRender = performance.now()
     let slowFrames = 0
     let scrollQueued = false
     let scrollProgress = 0
@@ -187,7 +145,6 @@ export function ThreeScene({ variant, className = "" }: ThreeSceneProps) {
     const start = async () => {
       try {
         const THREE = await import("three")
-        const { GLTFLoader } = await import("three/examples/jsm/loaders/GLTFLoader.js")
         if (disposed) return
 
         const settings = sceneSettings[variant]
@@ -198,244 +155,204 @@ export function ThreeScene({ variant, className = "" }: ThreeSceneProps) {
           powerPreference: "high-performance",
           precision: "mediump",
         })
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.25))
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1))
         renderer.outputColorSpace = THREE.SRGBColorSpace
         renderer.toneMapping = THREE.ACESFilmicToneMapping
-        renderer.toneMappingExposure = 1.14
+        renderer.toneMappingExposure = 0.96
         renderer.setClearColor(0x000000, 0)
 
         scene = new THREE.Scene()
-        scene.fog = new THREE.FogExp2(0x071a2c, 0.035)
+        scene.fog = new THREE.FogExp2(0x0a151c, 0.018)
         const camera = new THREE.PerspectiveCamera(29, 1, 0.1, 100)
-        camera.position.set(0.15, 0.22, 8.5)
-        camera.lookAt(0.26, 0.05, 0)
+        camera.position.set(0.12, 0.12, 8.4)
+        camera.lookAt(0.25, -0.42, 0)
 
         world = new THREE.Group()
-        world.name = "RoseCityLogisticsWorld"
+        world.name = "RoseCityRealisticFreight"
         scene.add(world)
 
-        const hemisphere = new THREE.HemisphereLight(0xb7ecff, 0x081526, 2.4)
+        const hemisphere = new THREE.HemisphereLight(0xd9e0e3, 0x151c20, 1.55)
         scene.add(hemisphere)
-        const keyLight = new THREE.DirectionalLight(0xffd3a9, 4.2)
-        keyLight.position.set(4.8, 5.8, 5.5)
+        const keyLight = new THREE.DirectionalLight(0xf5e6d0, 1.7)
+        keyLight.position.set(4.6, 6.2, 5.5)
         scene.add(keyLight)
-        const rimLight = new THREE.DirectionalLight(0x50dfff, 3.2)
-        rimLight.position.set(-5, 2.2, 4.5)
-        scene.add(rimLight)
-        const cyanPoint = new THREE.PointLight(0x29d9ff, 16, 8, 2)
-        cyanPoint.position.set(-1.9, 0.8, 2.4)
-        scene.add(cyanPoint)
-        const warmPoint = new THREE.PointLight(settings.accent, 13, 7, 2)
-        warmPoint.position.set(2.1, 1.6, 2.2)
-        scene.add(warmPoint)
+        const fillLight = new THREE.DirectionalLight(0xc8d5db, 0.9)
+        fillLight.position.set(-4.5, 2.4, 4.2)
+        scene.add(fillLight)
 
-        const atmosphere = new THREE.Mesh(
-          new THREE.SphereGeometry(2.7, 18, 14),
-          new THREE.MeshBasicMaterial({
-            color: 0x22bfe7,
-            transparent: true,
-            opacity: 0.045,
-            side: THREE.BackSide,
-            depthWrite: false,
-          }),
+        const floor = new THREE.Mesh(
+          new THREE.PlaneGeometry(9, 5),
+          new THREE.MeshStandardMaterial({ color: 0x1a252a, roughness: 0.98, metalness: 0.01 }),
         )
-        atmosphere.position.set(1.12, 0.08, -1.15)
-        world.add(atmosphere)
+        floor.rotation.x = -Math.PI / 2
+        floor.position.set(0.55, -1.43, -0.32)
+        world.add(floor)
 
-        const grid = new THREE.GridHelper(9, 22, 0x64ddff, 0x24485f)
-        grid.position.set(0.46, -1.43, -0.82)
-        grid.rotation.z = -0.018
-        const gridMaterials = Array.isArray(grid.material) ? grid.material : [grid.material]
-        gridMaterials.forEach((material) => {
-          material.transparent = true
-          material.opacity = material === gridMaterials[0] ? 0.26 : 0.08
-          material.depthWrite = false
-        })
-        world.add(grid)
-
-        const platform = new THREE.Mesh(
-          new THREE.BoxGeometry(3.8, 0.08, 1.85),
-          new THREE.MeshStandardMaterial({ color: 0x0b2538, metalness: 0.7, roughness: 0.3, transparent: true, opacity: 0.92 }),
+        const contactShadow = new THREE.Mesh(
+          new THREE.PlaneGeometry(2.7, 1.45),
+          new THREE.MeshBasicMaterial({ color: 0x030608, transparent: true, opacity: 0.3, depthWrite: false }),
         )
-        platform.position.set(1.12, -1.28, 0.12)
-        world.add(platform)
-        const platformEdge = new THREE.LineSegments(
-          new THREE.EdgesGeometry(platform.geometry),
-          new THREE.LineBasicMaterial({ color: 0x71e7ff, transparent: true, opacity: 0.36 }),
-        )
-        platformEdge.position.copy(platform.position)
-        world.add(platformEdge)
+        contactShadow.rotation.x = -Math.PI / 2
+        contactShadow.position.set(settings.x, -1.416, 0.13)
+        world.add(contactShadow)
 
-        const loader = new GLTFLoader()
-        const gltf = await loader.loadAsync("/models/rose-city-crate.glb")
-        if (disposed || !world) return
+        const createTexture = (kind: "cardboard" | "wood" | "label", baseColor: string) => {
+          const textureCanvas = document.createElement("canvas")
+          textureCanvas.width = kind === "wood" ? 256 : 192
+          textureCanvas.height = kind === "wood" ? 96 : 192
+          const context = textureCanvas.getContext("2d")
+          if (!context) return null
 
-        modelRoot = gltf.scene
-        modelRoot.scale.setScalar(settings.scale)
-        modelRoot.position.set(settings.x, settings.y, 0.2)
-        modelRoot.rotation.y = -0.38
-        modelRoot.traverse((object) => {
-          if (object.name) modelMeshes[object.name] = object
-          const mesh = object as import("three").Mesh
-          if (mesh.isMesh && mesh.material && !Array.isArray(mesh.material)) {
-            const material = mesh.material as import("three").MeshStandardMaterial
-            material.metalness = Math.min(0.72, material.metalness + 0.18)
-            material.roughness = Math.max(0.25, material.roughness - 0.06)
+          context.fillStyle = baseColor
+          context.fillRect(0, 0, textureCanvas.width, textureCanvas.height)
+
+          if (kind === "cardboard") {
+            context.strokeStyle = "rgba(91, 58, 34, 0.13)"
+            context.lineWidth = 1
+            for (let line = 0; line < 26; line += 1) {
+              const x = (line / 26) * textureCanvas.width
+              context.beginPath()
+              context.moveTo(x, 0)
+              context.lineTo(x + 12, textureCanvas.height)
+              context.stroke()
+            }
+            context.fillStyle = "rgba(255, 235, 202, 0.12)"
+            for (let dot = 0; dot < 170; dot += 1) {
+              const x = (dot * 47) % textureCanvas.width
+              const y = (dot * 83) % textureCanvas.height
+              context.fillRect(x, y, 1, 1)
+            }
           }
+
+          if (kind === "wood") {
+            context.strokeStyle = "rgba(67, 43, 27, 0.34)"
+            context.lineWidth = 1.25
+            for (let grain = 0; grain < 16; grain += 1) {
+              const y = 4 + grain * 6
+              context.beginPath()
+              context.moveTo(0, y)
+              context.bezierCurveTo(70, y - 4, 150, y + 4, textureCanvas.width, y - 1)
+              context.stroke()
+            }
+            context.fillStyle = "rgba(55, 35, 22, 0.22)"
+            context.beginPath()
+            context.ellipse(54, 28, 18, 5, -0.15, 0, Math.PI * 2)
+            context.fill()
+            context.beginPath()
+            context.ellipse(176, 64, 22, 6, 0.1, 0, Math.PI * 2)
+            context.fill()
+          }
+
+          if (kind === "label") {
+            context.fillStyle = "#e9e4d8"
+            context.fillRect(0, 0, textureCanvas.width, textureCanvas.height)
+            context.fillStyle = "#30302d"
+            context.fillRect(12, 18, 82, 4)
+            context.fillRect(12, 32, 112, 3)
+            context.fillRect(12, 45, 72, 3)
+            for (let bar = 0; bar < 24; bar += 1) {
+              const barWidth = bar % 4 === 0 ? 3 : 1
+              context.fillRect(12 + bar * 5, 92, barWidth, 54)
+            }
+            context.strokeStyle = "rgba(48, 48, 45, 0.24)"
+            context.strokeRect(8, 8, textureCanvas.width - 16, textureCanvas.height - 16)
+          }
+
+          const texture = new THREE.CanvasTexture(textureCanvas)
+          texture.colorSpace = THREE.SRGBColorSpace
+          texture.anisotropy = 1
+          return texture
+        }
+
+        const woodTexture = createTexture("wood", "#9a795d")
+        const cardboardTexture = createTexture("cardboard", "#aa8b6c")
+        const labelTexture = createTexture("label", "#e9e4d8")
+
+        const woodMaterial = new THREE.MeshStandardMaterial({
+          color: 0x9d7e61,
+          map: woodTexture ?? undefined,
+          bumpMap: woodTexture ?? undefined,
+          bumpScale: 0.02,
+          metalness: 0,
+          roughness: 0.97,
         })
+        const tapeMaterial = new THREE.MeshStandardMaterial({
+          color: 0x8e7259,
+          metalness: 0,
+          roughness: 0.96,
+        })
+        const labelMaterial = new THREE.MeshBasicMaterial({
+          map: labelTexture ?? undefined,
+          transparent: true,
+          depthWrite: false,
+        })
+
+        const createCarton = (
+          width: number,
+          height: number,
+          depth: number,
+          position: [number, number, number],
+          tone: number,
+          rotationY = 0,
+        ) => {
+          const carton = new THREE.Group()
+          const cartonMaterial = new THREE.MeshStandardMaterial({
+            color: tone,
+            map: cardboardTexture ?? undefined,
+            bumpMap: cardboardTexture ?? undefined,
+            bumpScale: 0.018,
+            metalness: 0,
+            roughness: 0.97,
+          })
+          const body = new THREE.Mesh(new THREE.BoxGeometry(width, height, depth), cartonMaterial)
+          carton.add(body)
+
+          const verticalTape = new THREE.Mesh(new THREE.BoxGeometry(width * 0.075, height * 0.98, 0.014), tapeMaterial)
+          verticalTape.position.set(0, 0, depth / 2 + 0.008)
+          carton.add(verticalTape)
+
+          const topTape = new THREE.Mesh(new THREE.BoxGeometry(width * 0.075, 0.014, depth * 0.98), tapeMaterial)
+          topTape.position.y = height / 2 + 0.008
+          carton.add(topTape)
+
+          const label = new THREE.Mesh(new THREE.PlaneGeometry(width * 0.42, height * 0.24), labelMaterial)
+          label.position.set(width * 0.16, height * 0.06, depth / 2 + 0.012)
+          carton.add(label)
+
+          carton.position.set(...position)
+          carton.rotation.y = rotationY
+          return carton
+        }
+
+        const createRealisticLoad = () => {
+          const load = new THREE.Group()
+          load.name = "realisticPalletLoad"
+
+          const palletDepth = 1.42
+          for (let plank = 0; plank < 6; plank += 1) {
+            const deck = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.12, palletDepth), woodMaterial)
+            deck.position.set(-1.02 + plank * 0.408, -0.06, 0)
+            load.add(deck)
+          }
+          for (const x of [-0.94, 0, 0.94]) {
+            const support = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.22, palletDepth * 0.92), woodMaterial)
+            support.position.set(x, -0.22, 0)
+            load.add(support)
+          }
+
+          load.add(createCarton(0.94, 0.72, 0.9, [-0.72, 0.38, -0.18], 0xb08f70, -0.04))
+          load.add(createCarton(0.86, 0.66, 0.84, [0.28, 0.34, -0.12], 0xa48265, 0.03))
+          load.add(createCarton(0.7, 0.58, 0.72, [0.92, 0.3, -0.08], 0xb89b7b, -0.02))
+          load.add(createCarton(0.78, 0.58, 0.76, [-0.28, 1.03, -0.08], 0xb59879, -0.02))
+          load.add(createCarton(0.64, 0.5, 0.64, [0.56, 0.92, -0.04], 0xa9896b, 0.04))
+
+          load.position.set(settings.x, settings.y, 0.18)
+          load.rotation.y = -0.34
+          return load
+        }
+
+        modelRoot = createRealisticLoad()
         world.add(modelRoot)
-
-        const createCargoCase = (color: number, position: [number, number, number], scale: number) => {
-          const cargo = new THREE.Group()
-          const body = new THREE.Mesh(
-            new THREE.BoxGeometry(0.78 * scale, 0.56 * scale, 0.66 * scale),
-            new THREE.MeshStandardMaterial({ color, metalness: 0.38, roughness: 0.34 }),
-          )
-          cargo.add(body)
-          const edge = new THREE.LineSegments(
-            new THREE.EdgesGeometry(body.geometry),
-            new THREE.LineBasicMaterial({ color: 0x9fefff, transparent: true, opacity: 0.3 }),
-          )
-          cargo.add(edge)
-          const strapMaterial = new THREE.MeshStandardMaterial({ color: 0x10283b, metalness: 0.56, roughness: 0.28 })
-          const strap = new THREE.Mesh(new THREE.BoxGeometry(0.045 * scale, 0.59 * scale, 0.7 * scale), strapMaterial)
-          strap.position.x = 0.12 * scale
-          cargo.add(strap)
-          const plate = new THREE.Mesh(
-            new THREE.BoxGeometry(0.26 * scale, 0.12 * scale, 0.012),
-            new THREE.MeshBasicMaterial({ color: 0xcdf7ff, transparent: true, opacity: 0.9 }),
-          )
-          plate.position.set(-0.18 * scale, 0.02 * scale, 0.34 * scale)
-          cargo.add(plate)
-          cargo.position.set(...position)
-          return cargo
-        }
-
-        cargoGroup = new THREE.Group()
-        cargoGroup.name = "secondaryFreight"
-        cargoGroup.add(createCargoCase(0xb96d43, [0.08, -0.84, -0.62], 0.88))
-        cargoGroup.add(createCargoCase(0x2c7890, [2.08, -0.83, -0.56], 0.74))
-        cargoGroup.add(createCargoCase(0x647c58, [2.38, -0.22, -0.7], 0.62))
-        cargoGroup.position.x = settings.x - 1.48
-        world.add(cargoGroup)
-
-        globeGroup = new THREE.Group()
-        globeGroup.name = "routeGlobe"
-        globeGroup.position.set(settings.globeX, 0.02, -0.82)
-        const globeMaterial = new THREE.MeshBasicMaterial({ color: 0x5ddfff, wireframe: true, transparent: true, opacity: 0.16 })
-        globeGroup.add(new THREE.Mesh(new THREE.SphereGeometry(1.25, 18, 12), globeMaterial))
-        const latitude = new THREE.Mesh(
-          new THREE.TorusGeometry(1.26, 0.012, 5, 64),
-          new THREE.MeshBasicMaterial({ color: 0xa6f5ff, transparent: true, opacity: 0.62 }),
-        )
-        latitude.rotation.x = Math.PI / 2
-        globeGroup.add(latitude)
-        const longitude = new THREE.Mesh(
-          new THREE.TorusGeometry(1.27, 0.009, 5, 64),
-          new THREE.MeshBasicMaterial({ color: 0x5ddfff, transparent: true, opacity: 0.42 }),
-        )
-        longitude.rotation.y = Math.PI / 2
-        globeGroup.add(longitude)
-        const globeHalo = new THREE.Mesh(
-          new THREE.RingGeometry(1.42, 1.47, 64),
-          new THREE.MeshBasicMaterial({ color: 0x34c9ed, transparent: true, opacity: 0.22, side: THREE.DoubleSide }),
-        )
-        globeHalo.rotation.x = Math.PI / 2.4
-        globeGroup.add(globeHalo)
-        world.add(globeGroup)
-
-        const points = routeSets[variant].map(([x, y, z]) => new THREE.Vector3(x, y, z))
-        routeCurve = new THREE.CatmullRomCurve3(points, false, "centripetal", 0.5)
-        routeGroup = new THREE.Group()
-        routeGroup.name = "aerialRouteNetwork"
-        routeGroup.position.set(0.1, 0.14, -0.25)
-        world.add(routeGroup)
-
-        const routeMaterial = new THREE.MeshBasicMaterial({ color: 0x62e2ff, transparent: true, opacity: 0.72 })
-        const routeGlowMaterial = new THREE.MeshBasicMaterial({ color: 0x278eae, transparent: true, opacity: 0.14 })
-        const routeTube = new THREE.Mesh(new THREE.TubeGeometry(routeCurve, 42, 0.015, 6, false), routeMaterial)
-        const routeGlow = new THREE.Mesh(new THREE.TubeGeometry(routeCurve, 42, 0.052, 5, false), routeGlowMaterial)
-        routeGroup.add(routeGlow, routeTube)
-
-        const secondRoute = new THREE.CatmullRomCurve3(
-          [
-            new THREE.Vector3(-3.22, 1.18, -0.68),
-            new THREE.Vector3(-1.55, 0.68, -0.52),
-            new THREE.Vector3(0.35, 1.18, -0.44),
-            new THREE.Vector3(2.88, 0.55, -0.48),
-          ],
-          false,
-          "centripetal",
-          0.5,
-        )
-        routeGroup.add(
-          new THREE.Mesh(
-            new THREE.TubeGeometry(secondRoute, 28, 0.009, 5, false),
-            new THREE.MeshBasicMaterial({ color: settings.accent, transparent: true, opacity: 0.46 }),
-          ),
-        )
-
-        const nodeMaterial = new THREE.MeshStandardMaterial({ color: 0x9df2ff, emissive: 0x22758a, emissiveIntensity: 1.8, metalness: 0.25, roughness: 0.22 })
-        points.forEach((point, index) => {
-          const node = new THREE.Mesh(new THREE.IcosahedronGeometry(index === 0 || index === points.length - 1 ? 0.085 : 0.055, 1), nodeMaterial)
-          node.position.copy(point)
-          routeGroup?.add(node)
-        })
-
-        beacon = new THREE.Mesh(
-          new THREE.SphereGeometry(0.1, 12, 12),
-          new THREE.MeshStandardMaterial({ color: settings.accent, emissive: settings.accent, emissiveIntensity: 2.6, metalness: 0.15, roughness: 0.2 }),
-        )
-        beacon.name = "routeBeacon"
-        routeGroup.add(beacon)
-        beaconRing = new THREE.Mesh(
-          new THREE.RingGeometry(0.13, 0.17, 32),
-          new THREE.MeshBasicMaterial({ color: settings.accent, transparent: true, opacity: 0.76, side: THREE.DoubleSide }),
-        )
-        beaconRing.rotation.x = Math.PI / 2
-        routeGroup.add(beaconRing)
-
-        orbitalGroup = new THREE.Group()
-        orbitalGroup.name = "cargoOrbitals"
-        orbitalGroup.position.set(settings.x, 0.02, 0.05)
-        const orbitalOne = new THREE.Mesh(
-          new THREE.TorusGeometry(1.68, 0.012, 6, 88),
-          new THREE.MeshBasicMaterial({ color: 0x5de2ff, transparent: true, opacity: 0.55 }),
-        )
-        orbitalOne.rotation.set(0.98, 0.2, -0.22)
-        const orbitalTwo = new THREE.Mesh(
-          new THREE.TorusGeometry(1.42, 0.009, 6, 88),
-          new THREE.MeshBasicMaterial({ color: settings.accent, transparent: true, opacity: 0.48 }),
-        )
-        orbitalTwo.rotation.set(-0.56, 0.85, 0.35)
-        orbitalGroup.add(orbitalOne, orbitalTwo)
-        world.add(orbitalGroup)
-
-        const particlePositions = new Float32Array(84 * 3)
-        for (let index = 0; index < 84; index += 1) {
-          const angle = index * 2.39996
-          const radius = 2.8 + (index % 7) * 0.24
-          particlePositions[index * 3] = Math.cos(angle) * radius
-          particlePositions[index * 3 + 1] = ((index % 11) - 5) * 0.32
-          particlePositions[index * 3 + 2] = -1.4 - (index % 5) * 0.25
-        }
-        const particleGeometry = new THREE.BufferGeometry()
-        particleGeometry.setAttribute("position", new THREE.BufferAttribute(particlePositions, 3))
-        particleField = new THREE.Points(
-          particleGeometry,
-          new THREE.PointsMaterial({ color: 0x87ecff, size: 0.035, transparent: true, opacity: 0.52, sizeAttenuation: true }),
-        )
-        particleField.name = "atmosphericParticles"
-        world.add(particleField)
-
-        if (variant === "capabilities") {
-          const cargoLight = new THREE.Mesh(
-            new THREE.BoxGeometry(0.58, 0.012, 0.42),
-            new THREE.MeshBasicMaterial({ color: 0x7befff, transparent: true, opacity: 0.76 }),
-          )
-          cargoLight.position.set(settings.x, 0.52, 0.24)
-          world.add(cargoLight)
-        }
 
         const updateSize = () => {
           const rect = container.getBoundingClientRect()
@@ -452,7 +369,7 @@ export function ThreeScene({ variant, className = "" }: ThreeSceneProps) {
           ([entry]) => {
             isVisible = entry.isIntersecting
           },
-          { rootMargin: "160px" },
+          { rootMargin: "120px" },
         )
         intersectionObserver.observe(container)
 
@@ -462,66 +379,26 @@ export function ThreeScene({ variant, className = "" }: ThreeSceneProps) {
           frame = window.requestAnimationFrame(render)
           if (!isVisible || document.visibilityState === "hidden") return
 
-          const delta = now - lastFrame
-          lastFrame = now
-          if (delta > 30) slowFrames += 1
+          const delta = now - lastRender
+          if (delta < 1000 / 45) return
+          lastRender = now
+          if (delta > 38) slowFrames += 1
           else slowFrames = Math.max(0, slowFrames - 1)
-          if (slowFrames > 18 && now - startTime > 4500) {
+          if (slowFrames > 20 && now - startTime > 4500) {
             dispose()
             return
           }
 
-          pointerX += (targetPointerX - pointerX) * 0.055
-          pointerY += (targetPointerY - pointerY) * 0.055
-          const elapsed = (now - startTime) * 0.001
-          const routeProgress = (elapsed * 0.038 + scrollProgress * 0.42) % 1
-
-          world.rotation.y += (pointerX * 0.048 - world.rotation.y) * 0.035
-          world.rotation.x += (pointerY * 0.028 - world.rotation.x) * 0.035
-          world.position.y = Math.sin(elapsed * 0.34) * 0.022 - scrollProgress * 0.08
+          pointerX += (targetPointerX - pointerX) * 0.045
+          pointerY += (targetPointerY - pointerY) * 0.045
+          world.rotation.y += (pointerX * 0.028 - world.rotation.y) * 0.03
+          world.rotation.x += (pointerY * 0.016 - world.rotation.x) * 0.03
+          world.position.y = -scrollProgress * 0.05
 
           if (modelRoot) {
-            modelRoot.rotation.y += (pointerX * 0.14 - modelRoot.rotation.y + 0.38) * 0.028
-            modelRoot.rotation.x += (-pointerY * 0.07 - modelRoot.rotation.x) * 0.028
-            modelRoot.position.y = settings.y + Math.sin(elapsed * 0.72) * 0.065
-            if (variant === "capabilities") {
-              const shell = modelMeshes.crateShell
-              const lid = modelMeshes.crateLid
-              if (shell) shell.position.x = Math.sin(elapsed * 0.7) * 0.055
-              if (lid) lid.position.y = 1.34 + Math.sin(elapsed * 0.7) * 0.09
-            }
-            if (variant === "marketplace") {
-              const label = modelMeshes.crateDestinationLabel
-              if (label) label.rotation.z = Math.sin(elapsed * 0.8) * 0.05
-            }
-          }
-
-          if (globeGroup) {
-            globeGroup.rotation.y = elapsed * 0.08 + pointerX * 0.16
-            globeGroup.rotation.x = pointerY * 0.08
-          }
-          if (routeGroup && routeCurve) {
-            routeGroup.rotation.z = Math.sin(elapsed * 0.18) * 0.012
-            const routePoint = routeCurve.getPointAt(routeProgress)
-            beacon?.position.copy(routePoint)
-            beaconRing?.position.copy(routePoint)
-            if (beacon) beacon.scale.setScalar(0.86 + Math.sin(elapsed * 3) * 0.16)
-            if (beaconRing) {
-              beaconRing.scale.setScalar(1 + (Math.sin(elapsed * 2.5) * 0.12 + 0.14))
-              beaconRing.rotation.z += 0.025
-            }
-          }
-          if (orbitalGroup) {
-            orbitalGroup.rotation.y = elapsed * 0.08 + pointerX * 0.08
-            orbitalGroup.rotation.x = Math.sin(elapsed * 0.32) * 0.04 + pointerY * 0.06
-          }
-          if (cargoGroup) {
-            cargoGroup.rotation.y = pointerX * -0.12
-            cargoGroup.position.y = Math.sin(elapsed * 0.65) * 0.025
-          }
-          if (particleField) {
-            particleField.rotation.y = elapsed * 0.014
-            particleField.rotation.x = Math.sin(elapsed * 0.15) * 0.025
+            modelRoot.rotation.y += (-0.34 + pointerX * 0.045 - modelRoot.rotation.y) * 0.028
+            modelRoot.rotation.x += (pointerY * 0.02 - modelRoot.rotation.x) * 0.028
+            modelRoot.position.y = settings.y - scrollProgress * 0.03
           }
 
           renderer.render(scene, camera)
