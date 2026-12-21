@@ -35,8 +35,25 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+  localStorage.setItem("rose-city-theme", "dark");
+  document.documentElement.classList.remove("light");
+  document.documentElement.classList.add("dark");
+} catch (_) {}`,
+          }}
+        />
+      </head>
       <body className={`${dmSans.className} ${dmSans.variable} ${manrope.variable} font-sans antialiased`}>
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          storageKey="rose-city-theme"
+          enableSystem={false}
+          disableTransitionOnChange
+        >
           {children}
         </ThemeProvider>
         <Analytics />
