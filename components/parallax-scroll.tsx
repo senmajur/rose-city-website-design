@@ -17,23 +17,50 @@ export function ParallaxScroll({ children, speed = 0.5, className = "" }: Parall
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
 
-    const handleScroll = () => {
-      const rect = element.getBoundingClientRect()
-      const scrolled = window.scrollY
-      const elementTop = rect.top + scrolled
+    let frame = 0
+    let active = true
+    let elementTop = element.getBoundingClientRect().top + window.scrollY
 
-      const offset = (scrolled - elementTop + window.innerHeight) * speed
-      element.style.transform = `translateY(${offset}px)`
+    const updateBounds = () => {
+      elementTop = element.getBoundingClientRect().top + window.scrollY
+      schedule()
     }
 
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    handleScroll()
+    const render = () => {
+      frame = 0
+      if (!active) return
+      const offset = (window.scrollY - elementTop + window.innerHeight) * speed
+      element.style.setProperty("--parallax-scroll-y", `${offset.toFixed(2)}px`)
+    }
 
-    return () => window.removeEventListener("scroll", handleScroll)
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(render)
+    }
+
+    const handleScroll = () => {
+      schedule()
+    }
+
+    const resizeObserver = new ResizeObserver(updateBounds)
+    resizeObserver.observe(element)
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      active = entry.isIntersecting
+      if (active) schedule()
+    }, { rootMargin: "200px" })
+    intersectionObserver.observe(element)
+    window.addEventListener("scroll", handleScroll, { passive: true })
+    updateBounds()
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+      resizeObserver.disconnect()
+      intersectionObserver.disconnect()
+      if (frame) window.cancelAnimationFrame(frame)
+    }
   }, [speed])
 
   return (
-    <div ref={elementRef} className={`will-change-transform ${className}`}>
+    <div ref={elementRef} className={`parallax-scroll ${className}`}>
       {children}
     </div>
   )

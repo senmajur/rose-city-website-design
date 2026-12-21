@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Warehouse, Truck, MapPin, Thermometer, Package, BarChart } from "lucide-react"
 import Link from "next/link"
+import { ThreeScene } from "@/components/three-scene"
+import { HeroVideo } from "@/components/hero-video"
 
 export default function LogisticsPage() {
   return (
@@ -13,9 +15,8 @@ export default function LogisticsPage() {
       {/* Hero Section */}
       <section className="page-hero">
         {/* Video Background */}
-        <video autoPlay loop muted playsInline className="hero-video" aria-hidden="true">
-          <source src="/videos/logistics.mp4" type="video/mp4" />
-        </video>
+        <HeroVideo src="/videos/logistics-lite.mp4" poster="/posters/logistics.webp" />
+        <ThreeScene variant="logistics" className="webgl-scene-logistics" />
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hero-content">

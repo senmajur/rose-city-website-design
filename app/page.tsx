@@ -9,6 +9,8 @@ import Link from "next/link"
 import { ParallaxMouse } from "@/components/parallax-mouse"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { ParallaxScroll } from "@/components/parallax-scroll"
+import { ThreeScene } from "@/components/three-scene"
+import { HeroVideo } from "@/components/hero-video"
 
 export default function HomePage() {
   return (
@@ -18,9 +20,8 @@ export default function HomePage() {
       {/* Hero Section */}
       <section className="page-hero">
         {/* Video Background */}
-        <video autoPlay loop muted playsInline className="hero-video" aria-hidden="true">
-          <source src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2e89dbcb-06ed-40a9-8633-d09359fe19ff-H9YFIb46woBoDU6PdUmUFHDvBo62RM.mp4" type="video/mp4" />
-        </video>
+        <HeroVideo src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2e89dbcb-06ed-40a9-8633-d09359fe19ff-H9YFIb46woBoDU6PdUmUFHDvBo62RM.mp4" />
+        <ThreeScene variant="home" className="webgl-scene-home" />
 
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="hero-content">

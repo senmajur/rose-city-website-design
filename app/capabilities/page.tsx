@@ -9,6 +9,8 @@ import Link from "next/link"
 import { ScrollReveal } from "@/components/scroll-reveal"
 import { ParallaxMouse } from "@/components/parallax-mouse"
 import { ParallaxScroll } from "@/components/parallax-scroll"
+import { ThreeScene } from "@/components/three-scene"
+import { HeroVideo } from "@/components/hero-video"
 
 export default function CapabilitiesPage() {
   return (
@@ -18,9 +20,8 @@ export default function CapabilitiesPage() {
       {/* Hero Section */}
       <section className="page-hero">
         {/* Video Background */}
-        <video autoPlay loop muted playsInline className="hero-video" aria-hidden="true">
-          <source src="/videos/capabilities.mp4" type="video/mp4" />
-        </video>
+        <HeroVideo src="/videos/capabilities-lite.mp4" poster="/posters/capabilities.webp" />
+        <ThreeScene variant="capabilities" className="webgl-scene-capabilities" />
 
         <ParallaxScroll speed={-0.3} className="absolute top-10 left-0 w-80 h-80 opacity-10 z-20">
           <div className="w-full h-full bg-accent/30 rounded-full blur-3xl" />
