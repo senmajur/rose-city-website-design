@@ -1574,7 +1574,7 @@ header a.logo,footer a.logo{--metal:#f6a66b}
 }
 
 
-/* Mobile displays: 125% of the original 0.85 scale. */
+/* Mobile displays: 156.25% of the original 0.85 scale. */
 @media screen and (max-width: 720px) {
-  .stage .heroPhoto { transform: scale(1.0625); }
+  .stage .heroPhoto { transform: scale(1.328125); }
 }
