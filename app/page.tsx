@@ -1,310 +1,80 @@
-"use client"
+import Script from 'next/script'
 
-import { Navigation } from "@/components/navigation"
-import { Footer } from "@/components/footer"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
-import { Package, Shield, Warehouse, Truck, CheckCircle, Globe } from "lucide-react"
-import Link from "next/link"
-import { ParallaxMouse } from "@/components/parallax-mouse"
-import { ScrollReveal } from "@/components/scroll-reveal"
-import { ParallaxScroll } from "@/components/parallax-scroll"
-import { ThreeScene } from "@/components/three-scene"
-import { HeroVideo } from "@/components/hero-video"
+const organization = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Rose City Distribution Group",
+  "url": "https://www.rosecitydistributiongroup.com/",
+  "email": "info@rosecitydistributiongroup.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "29 Linden St",
+    "addressLocality": "Hamilton",
+    "addressRegion": "ON",
+    "addressCountry": "CA"
+  }
+}
 
-export default function HomePage() {
-  return (
-    <div className="min-h-screen flex flex-col">
-      <Navigation />
+export default function Home() {
+ return <>
+ <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(organization)}} />
+ 
+<a className="skip" href="#stores">Skip product display</a>
+  <header><a className="logo" aria-label="Rose City Distribution Group home" href="#home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="65 0 4340 900" fill="currentColor" fontFamily="Georgia,serif" fontWeight="400" aria-label="Rose City Distribution Group" role="img"><g><path fillRule="evenodd" d="M240 802Q353 798 353 711V328Q353 243 275 238V233H543C678 233 763 273 763 365C763 459 669 517 542 524C725 524 744 863 1123 791C1058 828 901 861 737 771C588 689 583 525 477 525H452V711Q452 798 545 802V807H240ZM452 243V516H512C610 516 658 467 658 374C658 289 613 243 523 243Z"/><path d="M767 365C826 279 918 224 1045 224C1121 224 1192 255 1220 236L1226 404H1222C1197 290 1128 234 1043 234C907 234 815 340 815 512C815 669 907 796 1041 796C1134 796 1205 713 1224 617H1228L1226 781C1190 773 1110 812 1024 807C893 802 795 723 739 656Q695 563 714 476Q763 432 767 365Z"/><g fill="var(--metal)"><path d="M239 806Q353 639 268 501Q178 365 279 226Q317 171 326 123M310 184Q342 137 391 120M274 235Q287 224 310 211M252 270Q268 232 253 217M237 447Q230 406 249 378M239 445Q219 390 207 365M277 516Q241 461 202 453M303 607Q287 539 291 495M300 661Q297 626 282 609M304 639Q305 596 319 567M1252 848C1264 776 1339 719 1326 593Q1321 554 1298 505Q1271 440 1274 398M1316 548Q1306 509 1318 484M1312 546Q1290 497 1253 478M1315 694Q1320 623 1243 587M1297 626Q1278 603 1258 575M1310 717Q1320 680 1356 638M1268 800Q1281 773 1324 747M1271 794Q1292 753 1281 726" stroke="var(--metal)" strokeWidth="10" fill="none" strokeLinecap="round"/><path transform="translate(325 137) rotate(-69.03428815944258) scale(1.1458621208504973 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(380 123) rotate(-10.40771131249006) scale(1.4945902448497381 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(302 217) rotate(-29.80475147318012) scale(1.1870130580579137 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(259 230) rotate(-155.01356679522013) scale(1.1363538181394033 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(215 384) rotate(-124.34609740006152) scale(1.453409783921933 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(243 388) rotate(-41.361813422135334) scale(1.2257650672131264 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(221 460) rotate(171.80913862353663) scale(1.333604139165742 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(291 512) rotate(-80.13419305691563) scale(1.1672617529928753 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(288 617) rotate(-146.90830006131756) scale(1.0623088063270492 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(313 580) rotate(-62.14034930475773) scale(0.7917701686727027 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1273 417) rotate(-77.07400087529405) scale(1.2517188182655081 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1311 507) rotate(-58.27639704231598) scale(1.2932130528261765 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1273 493) rotate(-158.82742138057043) scale(1.5227934856703322 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1257 594) rotate(-155.55604521958347) scale(1.4499655168313483 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1267 589) rotate(-126.0760115563686) scale(0.866083136886985 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1340 656) rotate(-40.87240829748828) scale(1.3753544997563356 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1306 758) rotate(-25.263098504499116) scale(0.9841239759298621 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1286 742) rotate(-108.19916505304542) scale(0.7684399781375251 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/></g></g><text x="1510" y="469" fontSize="518" letterSpacing="15" textLength="2860" lengthAdjust="spacingAndGlyphs">ROSE CITY</text><text x="1534" y="763" fontSize="191" letterSpacing="22" textLength="2812" lengthAdjust="spacingAndGlyphs">DISTRIBUTION GROUP</text></svg></a><nav id="links"><a href="#stores">Our Stores</a><a href="#categories">Categories</a><a href="#partners">Suppliers</a><a href="#warehouse">Warehouse</a><a href="#distribution">Distribution</a></nav><a className="pill" href="#contact">Contact Buyers <span>↗</span></a>
+  <button id="menu" aria-label="Navigation" aria-expanded="false" aria-controls="links">☰</button></header>
+  <main id="home"><div className="stage"><img className="heroPhoto" fetchPriority="high" alt="Fragrances and cosmetics on the left, creatine, vitamins and a red rubber dog toy on the right" src="/ivory/hero.jpg" /><img className="heroPhoto rightDisplay" alt="" src="/ivory/hero.jpg" /><div className="copy"><h1>Canadian<br /><em>specialty retail</em></h1><p>We buy directly from brands and distributors to stock our six specialty stores, including two physical storefronts.</p><a href="#contact">Connect with our buying team <span>↗</span></a></div></div><div className="stats" role="group" aria-label="Retail footprint and sourcing network"><div><b>6</b>Specialty stores</div><div><b>2</b>Physical storefronts</div><div><b title="Brands in our sourcing network">200+</b>Brands</div><div><b title="SKUs available through suppliers">20,000+</b>SKUs</div></div>
 
-      {/* Hero Section */}
-      <section className="page-hero">
-        {/* Video Background */}
-        <HeroVideo src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/2e89dbcb-06ed-40a9-8633-d09359fe19ff-H9YFIb46woBoDU6PdUmUFHDvBo62RM.mp4" />
-        <ThreeScene variant="home" className="webgl-scene-home" />
 
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="hero-content">
-            <div className="hero-grid">
-            <div className="hero-copy">
-            <ScrollReveal direction="up">
-              <div className="hero-kicker">Rose City Distribution Group</div>
-              <h1 className="mb-6 text-balance">
-                Trusted Canadian Importer, Distributor, and Fulfillment Partner
-              </h1>
-            </ScrollReveal>
-            <ScrollReveal direction="up" delay={100}>
-              <p className="mb-8 max-w-2xl">
-                CBSA-registered importer offering compliant cross-border sourcing, flexible warehousing, and coast-to-coast fulfillment. We help international brands win in Canada with reliable importing, responsive distribution, and professional logistics support.
-              </p>
-            </ScrollReveal>
-            <ScrollReveal direction="up" delay={200}>
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button size="lg" className="nav-cta px-7" asChild>
-                  <Link href="/contact">Partner With Us</Link>
-                </Button>
-                <Button
-                  size="lg"
-                  variant="outline"
-                  className="rounded-full border-white/35 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
-                  asChild
-                >
-                  <Link href="/capabilities">Request Pricing</Link>
-                </Button>
-              </div>
-            </ScrollReveal>
-            </div>
-            <div className="hero-aside">
-              <strong>Canada-wide</strong>
-              Serving independent retailers and distributors across Canada.
-            </div>
-            </div>
-          </div>
-        </div>
-        <ParallaxScroll speed={-0.3} className="absolute top-20 right-0 w-96 h-96 opacity-10 z-10">
-          <div className="w-full h-full bg-accent/20 rounded-full blur-3xl" />
-        </ParallaxScroll>
-      </section>
+  <section id="stores"><div className="collection v1"><div className="lead"><h2>Our <i>stores.</i></h2></div><div className="tiles">
+  <article><a className="storeLink" href="https://petdistrict.ca/" target="_blank" rel="noopener" aria-label="Visit Pet District (opens in a new tab)"><span className="scene"><img loading="lazy" src="/ivory/pet.jpg" alt="Pet District checkout, toy displays and stocked shelves" /></span><span className="idx">01</span><span className="caption"><span className="title">Pet <i>District</i></span><span className="tag">Pet supplies</span></span><span className="arr" aria-hidden="true">↗</span></a></article>
+  <article><a className="storeLink" href="https://healthdistrict.ca/" target="_blank" rel="noopener" aria-label="Visit Health District (opens in a new tab)"><span className="scene"><img loading="lazy" src="/ivory/health.jpg" alt="Health District vitamins and sports nutrition displays" /></span><span className="idx">02</span><span className="caption"><span className="title">Health <i>District</i></span><span className="tag">Vitamins & supplements</span></span><span className="arr" aria-hidden="true">↗</span></a></article>
+  <article><a className="storeLink" href="https://fragrancedistrict.ca/" target="_blank" rel="noopener" aria-label="Visit Fragrance District (opens in a new tab)"><span className="scene"><img loading="lazy"  alt="Fragrance District interior concept" src="/ivory/fragrance.jpg" /></span><span className="idx">03</span><span className="caption"><span className="title">Fragrance <i>District</i></span><span className="tag">Fine fragrances</span></span><span className="arr" aria-hidden="true">↗</span></a></article>
+  <article><a className="storeLink" href="https://cosmeticdistrict.ca/" target="_blank" rel="noopener" aria-label="Visit Cosmetic District (opens in a new tab)"><span className="scene"><img loading="lazy"  alt="Cosmetic District interior concept" src="/ivory/cosmetic.jpg" /></span><span className="idx">04</span><span className="caption"><span className="title">Cosmetic <i>District</i></span><span className="tag">Makeup & skincare</span></span><span className="arr" aria-hidden="true">↗</span></a></article>
+  <article><a className="storeLink" href="https://tooldistrict.ca/" target="_blank" rel="noopener" aria-label="Visit Tool District (opens in a new tab)"><span className="scene"><img loading="lazy" alt="Tool District product displays" src="/ivory/tools.jpg" /></span><span className="idx">05</span><span className="caption"><span className="title">Tool <i>District</i></span><span className="tag">Hand & power tools</span></span><span className="arr" aria-hidden="true">↗</span></a></article>
+  <article><a className="storeLink" href="https://grocerydistrict.ca/" target="_blank" rel="noopener" aria-label="Visit Grocery District (opens in a new tab)"><span className="scene"><img loading="lazy" alt="Grocery District product displays" src="/ivory/grocery.jpg" /></span><span className="idx">06</span><span className="caption"><span className="title">Grocery <i>District</i></span><span className="tag">Food & pantry staples</span></span><span className="arr" aria-hidden="true">↗</span></a></article></div></div></section>
+  <section id="partnerships"><h2>Lasting <i>partnerships.</i></h2><div className="principles">
+  <article><h3>Understand your plans</h3><p>Before our first order, we ask where you want your brand to grow and how our stores fit into that plan.</p></article>
+  <article><h3>Act with integrity</h3><p>We’re clear about what we can commit to. We honour our agreements and raise concerns early.</p></article>
+  <article><h3>Stay aligned</h3><p>As your priorities change, we revisit our product selection and purchasing plans with you.</p></article></div></section>
+  <section id="categories"><div className="sourcing m2"><div className="head"><h2>What we <i>source.</i></h2><p>Select a category to introduce your products to our buyers.</p></div><div className="items">
+  <button data-cat="0"><span className="pic" style={{backgroundPosition: "0.24% 0.24%"}}></span><span>Pet supplies</span></button>
+  <button data-cat="1"><span className="pic" style={{backgroundPosition: "50% 0.24%"}}></span><span>Vitamins &amp; supplements</span></button>
+  <button data-cat="2"><span className="pic" style={{backgroundPosition: "99.76% 0.24%"}}></span><span>Cosmetics &amp; skincare</span></button>
+  <button data-cat="3"><span className="pic" style={{backgroundPosition: "0.24% 50%"}}></span><span>Fragrances</span></button>
+  <button data-cat="4"><span className="pic" style={{backgroundPosition: "50% 50%"}}></span><span>Grocery</span></button>
+  <button data-cat="5"><span className="pic" style={{backgroundPosition: "99.76% 50%"}}></span><span>Household goods</span></button>
+  <button data-cat="6"><span className="pic" style={{backgroundPosition: "0.24% 99.76%"}}></span><span>Electronics</span></button>
+  <button data-cat="7"><span className="pic" style={{backgroundPosition: "50% 99.76%"}}></span><span>Tools</span></button>
+  <button data-cat="8"><span className="pic" style={{backgroundPosition: "99.76% 99.76%"}}></span><span>OTC healthcare</span></button></div></div></section>
+  <section id="partners" className="split"><div><small>For brands &amp; distributors</small><h2>Opening a<br /><i>retail account.</i></h2><p>We buy directly from brands and distributors for our six specialty stores.</p></div><div className="faq">
+  <details open><summary>What do our buyers need?</summary><p>Send your product catalogue, wholesale pricing, opening order minimum and case quantities. Please include your account application.</p>
+  <button className="line" data-reason="0">Introduce your products <b>↘</b></button></details>
+  <details open><summary>Do you buy through distributors?</summary><p>Yes. If your brand already has a distributor, we can buy from them for our specialty stores. Please introduce us to your sales rep.</p>
+  <button className="line" data-reason="1">Introduce a distributor <b>↘</b></button></details>
 
-      {/* Core Value Cards */}
-      <section className="section-shell bg-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="feature-grid items-stretch auto-rows-fr">
-            <ScrollReveal direction="up" delay={0}>
-              <ParallaxMouse strength={10}>
-                <Card className="editorial-card h-full">
-                  <CardContent className="feature-card">
-                    <span className="feature-index">01</span>
-                    <div className="feature-icon"><Package className="h-6 w-6" /></div>
-                    <h3>End-to-End Trade Solutions</h3>
-                    <p>
-                      Comprehensive importing, exporting, wholesale, and retail services tailored to your business needs.
-                    </p>
-                  </CardContent>
-                </Card>
-              </ParallaxMouse>
-            </ScrollReveal>
 
-            <ScrollReveal direction="up" delay={100}>
-              <ParallaxMouse strength={10}>
-                <Card className="editorial-card h-full">
-                  <CardContent className="feature-card">
-                    <span className="feature-index">02</span>
-                    <div className="feature-icon"><Shield className="h-6 w-6" /></div>
-                    <h3>Certified Importing & Compliance</h3>
-                    <p>
-                      CBSA-registered importer of record ensuring full compliance with Canadian customs regulations.
-                    </p>
-                  </CardContent>
-                </Card>
-              </ParallaxMouse>
-            </ScrollReveal>
+</div></section><div className="preview vA"><div className="duo">
+  <section id="warehouse" className="split">
+  <figure><img loading="lazy" src="/ivory/warehouse.jpg" alt="Rose City Distribution Group warehouse exterior" /><figcaption>Hamilton, Ontario <span>Canada</span></figcaption></figure><div><small>Retail operations</small><h2>Our Hamilton<br /><i>warehouse.</i></h2><p>Our main warehouse in Hamilton supplies all six specialty stores. We receive orders from brands and distributors here, store inventory and replenish each store as needed.</p><address><svg viewBox="0 0 24 24" fill="none" strokeWidth="1.7" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>29 Linden St, Hamilton, ON</address></div></section>
+  <section id="distribution" className="split"><svg className="curves" aria-hidden="true" viewBox="0 0 560 180" fill="none" stroke="#f59956" strokeWidth=".8"><path d="M-10 40 C130 255 290 60 560 190"/><path d="M-10 49 C130 250 290 70 560 194"/><path d="M-10 58 C130 245 290 80 560 198"/><path d="M-10 67 C130 240 290 90 560 202"/><path d="M-10 76 C130 235 290 100 560 206"/><path d="M-10 85 C130 230 290 110 560 210"/><path d="M-10 94 C130 225 290 120 560 214"/><path d="M-10 103 C130 220 290 130 560 218"/><path d="M-10 112 C130 215 290 140 560 222"/><path d="M-10 121 C130 210 290 150 560 226"/><path d="M-10 130 C130 205 290 160 560 230"/><path d="M-10 139 C130 200 290 170 560 234"/><path d="M-10 148 C130 195 290 180 560 238"/><path d="M-10 157 C130 190 290 190 560 242"/></svg><div><small>Distribution &amp; importing</small><h2>Bringing brands<br /><i>to Canada.</i></h2></div><div><p>Looking to reach other Canadian retailers? We can discuss wholesale distribution separately from purchases for our own stores.</p><p>Tell us where you sell today and which retailers you’d like to reach in Canada. We’ll review how we can support your plans alongside your existing partners.</p>
+  <button className="line" data-reason="2">Discuss Canadian distribution <b>↘</b></button></div></section>
 
-            <ScrollReveal direction="up" delay={200}>
-              <ParallaxMouse strength={10}>
-                <Card className="editorial-card h-full">
-                  <CardContent className="feature-card">
-                    <span className="feature-index">03</span>
-                    <div className="feature-icon"><Warehouse className="h-6 w-6" /></div>
-                    <h3>10,000 sq ft Scalable Storage</h3>
-                    <p>
-                      Temperature-controlled facility with professional intake, organized inventory, and flexible
-                      capacity.
-                    </p>
-                  </CardContent>
-                </Card>
-              </ParallaxMouse>
-            </ScrollReveal>
+</div>
+  <section id="contact" className="split"><div><small>Supplier relations</small><h2>Connect with our<br /><i>buying team</i></h2><p>Introduce your line or send us your account application. You can attach files when your email draft opens.</p><a className="line" href="mailto:info@rosecitydistributiongroup.com">info@rosecitydistributiongroup.com</a><div className="meet"><h3>Attending a trade show?</h3><p>Share your event, booth number and availability so our buyers can plan a visit.</p>
+  <button className="line" data-reason="4">Request a meeting <b>↗</b></button></div></div>
+  <form id="intro">
+  <label>Reason for contact<select id="reason"><option>Retail account</option><option>Distributor introduction</option><option>Canadian distribution</option><option>Online retail</option><option>Trade show meeting</option></select></label>
+  <label>Product category<select id="category"><option>Multiple categories</option></select></label>
+  <label>Company or brand<input id="brand" autoComplete="organization" maxLength={100} placeholder="Your company name" /></label>
+  <label>Message<textarea id="note" rows={4} maxLength={800} placeholder="Which products would you like us to review?"></textarea></label><div className="actions">
+  <button type="submit">Open email draft ↗</button>
+  <button type="button" id="copy">Copy message</button></div><div id="feedback" role="status"></div></form></section>
+</div></main>
+  <footer><a className="logo" aria-label="Rose City Distribution Group home" href="#home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="65 0 4340 900" fill="currentColor" fontFamily="Georgia,serif" fontWeight="400" aria-label="Rose City Distribution Group" role="img"><g><path fillRule="evenodd" d="M240 802Q353 798 353 711V328Q353 243 275 238V233H543C678 233 763 273 763 365C763 459 669 517 542 524C725 524 744 863 1123 791C1058 828 901 861 737 771C588 689 583 525 477 525H452V711Q452 798 545 802V807H240ZM452 243V516H512C610 516 658 467 658 374C658 289 613 243 523 243Z"/><path d="M767 365C826 279 918 224 1045 224C1121 224 1192 255 1220 236L1226 404H1222C1197 290 1128 234 1043 234C907 234 815 340 815 512C815 669 907 796 1041 796C1134 796 1205 713 1224 617H1228L1226 781C1190 773 1110 812 1024 807C893 802 795 723 739 656Q695 563 714 476Q763 432 767 365Z"/><g fill="var(--metal)"><path d="M239 806Q353 639 268 501Q178 365 279 226Q317 171 326 123M310 184Q342 137 391 120M274 235Q287 224 310 211M252 270Q268 232 253 217M237 447Q230 406 249 378M239 445Q219 390 207 365M277 516Q241 461 202 453M303 607Q287 539 291 495M300 661Q297 626 282 609M304 639Q305 596 319 567M1252 848C1264 776 1339 719 1326 593Q1321 554 1298 505Q1271 440 1274 398M1316 548Q1306 509 1318 484M1312 546Q1290 497 1253 478M1315 694Q1320 623 1243 587M1297 626Q1278 603 1258 575M1310 717Q1320 680 1356 638M1268 800Q1281 773 1324 747M1271 794Q1292 753 1281 726" stroke="var(--metal)" strokeWidth="10" fill="none" strokeLinecap="round"/><path transform="translate(325 137) rotate(-69.03428815944258) scale(1.1458621208504973 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(380 123) rotate(-10.40771131249006) scale(1.4945902448497381 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(302 217) rotate(-29.80475147318012) scale(1.1870130580579137 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(259 230) rotate(-155.01356679522013) scale(1.1363538181394033 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(215 384) rotate(-124.34609740006152) scale(1.453409783921933 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(243 388) rotate(-41.361813422135334) scale(1.2257650672131264 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(221 460) rotate(171.80913862353663) scale(1.333604139165742 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(291 512) rotate(-80.13419305691563) scale(1.1672617529928753 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(288 617) rotate(-146.90830006131756) scale(1.0623088063270492 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(313 580) rotate(-62.14034930475773) scale(0.7917701686727027 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1273 417) rotate(-77.07400087529405) scale(1.2517188182655081 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1311 507) rotate(-58.27639704231598) scale(1.2932130528261765 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1273 493) rotate(-158.82742138057043) scale(1.5227934856703322 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1257 594) rotate(-155.55604521958347) scale(1.4499655168313483 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1267 589) rotate(-126.0760115563686) scale(0.866083136886985 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1340 656) rotate(-40.87240829748828) scale(1.3753544997563356 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1306 758) rotate(-25.263098504499116) scale(0.9841239759298621 -0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/><path transform="translate(1286 742) rotate(-108.19916505304542) scale(0.7684399781375251 0.99)" fillRule="evenodd" d="M0 0C29 -21 56 -6 100 0C62 3 47 29 0 0ZM5 0Q39 5 81 0Q42 2 5 0Z"/></g></g><text x="1510" y="469" fontSize="518" letterSpacing="15" textLength="2860" lengthAdjust="spacingAndGlyphs">ROSE CITY</text><text x="1534" y="763" fontSize="191" letterSpacing="22" textLength="2812" lengthAdjust="spacingAndGlyphs">DISTRIBUTION GROUP</text></svg></a><div>Rose City Distribution Group<br /><span>29 Linden St, Hamilton, ON, Canada</span></div><a href="#home">Back to top ↑</a></footer>
 
-            <ScrollReveal direction="up" delay={300}>
-              <ParallaxMouse strength={10}>
-                <Card className="editorial-card h-full">
-                  <CardContent className="feature-card">
-                    <span className="feature-index">04</span>
-                    <div className="feature-icon"><Truck className="h-6 w-6" /></div>
-                    <h3>Nationwide Fulfillment Network</h3>
-                    <p>
-                      Coast-to-coast shipping to all provinces and territories, including remote and rural addresses.
-                    </p>
-                  </CardContent>
-                </Card>
-              </ParallaxMouse>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
 
-      {/* Why Choose Section */}
-      <section className="section-shell bg-muted relative overflow-hidden">
-        <ParallaxScroll speed={0.2} className="absolute bottom-0 left-0 w-96 h-96 opacity-5">
-          <div className="w-full h-full bg-primary rounded-full blur-3xl" />
-        </ParallaxScroll>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <ScrollReveal direction="up">
-            <div className="section-heading section-heading-center mb-14">
-              <h2>
-                Why Choose Rose City Distribution Group
-              </h2>
-              <p>
-                We manage every step of the supply chain with precision and care, ensuring your products reach Canadian
-                customers efficiently and compliantly.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            <ScrollReveal direction="left" delay={0}>
-              <div className="content-panel flex gap-4">
-                <CheckCircle className="mt-1 h-6 w-6 flex-shrink-0 text-accent" />
-                <div>
-                  <h3 className="mb-2 text-lg font-semibold">Compliant & Reliable</h3>
-                  <p className="leading-relaxed text-muted-foreground">
-                    As a CBSA-registered importer of record, we ensure full compliance with Canadian customs
-                    regulations, proper tariff classification, and complete documentation for every shipment.
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal direction="right" delay={0}>
-              <div className="content-panel flex gap-4">
-                <CheckCircle className="mt-1 h-6 w-6 flex-shrink-0 text-accent" />
-                <div>
-                  <h3 className="mb-2 text-lg font-semibold">Temperature-Controlled Storage</h3>
-                  <p className="leading-relaxed text-muted-foreground">
-                    Our climate-controlled environment protects sensitive products including cosmetics, personal care
-                    items, and specialty goods that require consistent temperature ranges.
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal direction="left" delay={100}>
-              <div className="content-panel flex gap-4">
-                <CheckCircle className="mt-1 h-6 w-6 flex-shrink-0 text-accent" />
-                <div>
-                  <h3 className="mb-2 text-lg font-semibold">Rapid Order Processing</h3>
-                  <p className="leading-relaxed text-muted-foreground">
-                    Typical ship out times of 24-48 hours for in stock goods, with transparent exception handling
-                    processes and comprehensive return and RMA policy support.
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal direction="right" delay={100}>
-              <div className="content-panel flex gap-4">
-                <CheckCircle className="mt-1 h-6 w-6 flex-shrink-0 text-accent" />
-                <div>
-                  <h3 className="mb-2 text-lg font-semibold">Dedicated Account Management</h3>
-                  <p className="leading-relaxed text-muted-foreground">
-                    Vendor onboarding, strategic pricing tiers, MAP policy adherence, retailer enablement programs, and
-                    dedicated support for every partnership.
-                  </p>
-                </div>
-              </div>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* Industries Section */}
-      <section className="section-shell bg-background">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <ScrollReveal direction="up">
-            <div className="section-heading section-heading-center mb-14">
-              <h2>Industries &amp; Reach</h2>
-              <p>
-                Serving independent retailers and distributors across Canada with expertise in cosmetics, safety
-                equipment, school and office supplies, and consumer goods.
-              </p>
-            </div>
-          </ScrollReveal>
-
-          <div className="grid grid-cols-2 gap-5 md:grid-cols-4">
-            <ScrollReveal direction="up" delay={0}>
-              <ParallaxMouse strength={8}>
-                <Card className="editorial-card text-center">
-                  <CardContent className="feature-card items-center p-6">
-                    <div className="feature-icon mb-4 h-11 w-11 rounded-xl"><Globe className="h-5 w-5" /></div>
-                    <h3 className="font-semibold">Cosmetics</h3>
-                  </CardContent>
-                </Card>
-              </ParallaxMouse>
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={100}>
-              <ParallaxMouse strength={8}>
-                <Card className="editorial-card text-center">
-                  <CardContent className="feature-card items-center p-6">
-                    <div className="feature-icon mb-4 h-11 w-11 rounded-xl"><Shield className="h-5 w-5" /></div>
-                    <h3 className="font-semibold">Safety Equipment</h3>
-                  </CardContent>
-                </Card>
-              </ParallaxMouse>
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={200}>
-              <ParallaxMouse strength={8}>
-                <Card className="editorial-card text-center">
-                  <CardContent className="feature-card items-center p-6">
-                    <div className="feature-icon mb-4 h-11 w-11 rounded-xl"><Package className="h-5 w-5" /></div>
-                    <h3 className="font-semibold">Office Supplies</h3>
-                  </CardContent>
-                </Card>
-              </ParallaxMouse>
-            </ScrollReveal>
-
-            <ScrollReveal direction="up" delay={300}>
-              <ParallaxMouse strength={8}>
-                <Card className="editorial-card text-center">
-                  <CardContent className="feature-card items-center p-6">
-                    <div className="feature-icon mb-4 h-11 w-11 rounded-xl"><Warehouse className="h-5 w-5" /></div>
-                    <h3 className="font-semibold">Consumer Goods</h3>
-                  </CardContent>
-                </Card>
-              </ParallaxMouse>
-            </ScrollReveal>
-          </div>
-        </div>
-      </section>
-
-      {/* CTA Section */}
-      <section className="section-shell dark-panel relative overflow-hidden">
-        <ParallaxScroll speed={-0.2} className="absolute top-0 right-1/4 w-64 h-64 opacity-10">
-          <div className="w-full h-full bg-accent rounded-full blur-3xl" />
-        </ParallaxScroll>
-
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
-          <ScrollReveal direction="up">
-            <h2 className="text-2xl md:text-4xl font-bold mb-4 text-balance">Share Your Line Card Today</h2>
-          </ScrollReveal>
-          <ScrollReveal direction="up" delay={100}>
-            <p className="mx-auto mb-8 max-w-2xl text-base leading-relaxed text-white/75 md:text-lg">
-              Whether you're a brand seeking compliant Canadian distribution or a retailer looking for reliable
-              suppliers, we're ready to discuss how we can support your goals.
-            </p>
-          </ScrollReveal>
-          <ScrollReveal direction="up" delay={200}>
-            <div className="flex flex-col justify-center gap-4 sm:flex-row">
-              <Button size="lg" className="nav-cta px-7" asChild>
-                <Link href="/contact">Get Started</Link>
-              </Button>
-              <Button
-                size="lg"
-                variant="outline"
-                className="rounded-full border-white/35 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
-                asChild
-              >
-                <Link href="/capabilities">View Our Capabilities</Link>
-              </Button>
-            </div>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      <Footer />
-    </div>
-  )
+  <dialog id="modal" aria-labelledby="title">
+  <button id="close" aria-label="Close">×</button><div id="content"></div></dialog>
+ <Script src="/ivory/site.js" strategy="afterInteractive" />
+ </>
 }
